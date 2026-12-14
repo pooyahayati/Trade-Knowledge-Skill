@@ -6,18 +6,20 @@
       "id": "TGT-X-TF-B3",
       "kind": "user_workbook",
       "source_id": "H01",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B3",
       "sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
-      "summary_fa": "اکسل، تعیین هدف نهایی را به تایم‌فریم ساختار و بهینه‌سازی ورود را به تایم‌فریم تریگر وابسته می‌کند."
+      "summary": "Use the structure timeframe for the final destination and the trigger timeframe for execution context.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "TGT-X-TRIGGER-B7",
       "kind": "user_workbook",
       "source_id": "H01",
-      "sheet": "تریگر",
+      "sheet": "Triggers",
       "cell": "B7",
-      "summary_fa": "تشکیل پیوت و شکست سطح در تایم‌فریم خود سطح بررسی می‌شود؛ محل جست‌وجوی تریگر ورود جداست."
+      "summary": "Check pivots and breakouts on the originating timeframe. Trigger search is separate.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "TGT-TREX-RETAINED",

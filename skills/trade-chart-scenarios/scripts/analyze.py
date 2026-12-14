@@ -6,6 +6,8 @@ The agent supplies structural judgment; optional swing discovery returns candida
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
+from contextvars import ContextVar
 import hashlib
 import importlib.util
 import json
@@ -16,7 +18,7 @@ from decimal import Decimal, localcontext
 from pathlib import Path
 from types import SimpleNamespace
 
-VERSION = "0.17.0"
+VERSION = "0.18.0"
 SKILL = Path(__file__).resolve().parents[1]
 CONTRACT_BYTES = (SKILL / "references/rule-contract.v1.json").read_bytes()
 CONTRACT = json.loads(CONTRACT_BYTES)
@@ -54,6 +56,10 @@ _spec.loader.exec_module(STRUCTURE)
 _pivot_spec = importlib.util.spec_from_file_location('trade_pivots', Path(__file__).with_name('pivots.py'))
 PIVOTS = importlib.util.module_from_spec(_pivot_spec)
 _pivot_spec.loader.exec_module(PIVOTS)
+_decision_spec = importlib.util.spec_from_file_location('trade_decision', Path(__file__).with_name('decision.py'))
+DECISIONS = importlib.util.module_from_spec(_decision_spec)
+_decision_spec.loader.exec_module(DECISIONS)
+_lifecycle_scope = ContextVar('lifecycle_scope', default=None)
 
 
 class InputIssue(ValueError):
@@ -454,6 +460,28 @@ def ordinary_pivot_arithmetic(e, level, bars, rows, timeframe, as_of, allow_shad
 
 
 def level_lifecycle(level, bars, cutoff, timeframe):
+    # All caches die at the end of one analysis. Hold the list to prevent id reuse.
+    scope = _lifecycle_scope.get()
+    if scope is None or not bars or level['timeframe'] != timeframe or level['available_at'] < bars[0]['open_time']:
+        return _lifecycle(level, bars, cutoff, timeframe)
+    if id(bars) not in scope:
+        closes = [b['close_time'] for b in bars] if all(b['close_time']==b['available_at'] for b in bars) else None
+        scope[id(bars)] = (bars, closes, {})
+    _, closes, memo = scope[id(bars)]
+    key = timeframe, level['id'], level['side'], level['lower'], level['upper'], level['available_at'], cutoff
+    if key not in memo:
+        if closes is None:
+            # The full receipt prefix is necessary when a middle bar arrived late.
+            value = _lifecycle(level, bars, cutoff, timeframe)
+        else:
+            start = bisect_right(closes, level['available_at'])
+            end = bisect_right(closes, cutoff)
+            value = _episodes(level, bars, start, end, None)
+        memo[key] = value
+    return memo[key]
+
+
+def _lifecycle(level, bars, cutoff, timeframe):
     """Close-through terminates the original role; range intersections are descriptive episodes."""
     if level["timeframe"] != timeframe:
         return dict(status="needs_timeframe_series", touch_episodes=None, first_touch_bar_id=None,
@@ -466,10 +494,16 @@ def level_lifecycle(level, bars, cutoff, timeframe):
     prefix_known={};known=level['available_at']
     for b in bars:
         known=max(known,b['available_at']);prefix_known[b['id']]=known
-    usable = [b for b in bars if b["close_time"] > level["available_at"] and prefix_known[b['id']] <= cutoff]
+    usable = [b for b in bars if b['close_time'] > level['available_at'] and prefix_known[b['id']] <= cutoff]
+    missing = any(b['close_time'] <= cutoff and prefix_known[b['id']] > cutoff for b in bars)
+    return _episodes(level, usable, 0, len(usable), prefix_known, missing)
+
+
+def _episodes(level, bars, start, end, prefix_known, missing=False):
     episodes, inside, broken, first = 0, False, None, None
     partial = []
-    for b in usable:
+    for index in range(start, end):
+        b = bars[index]
         touch = b["low"] <= level["upper"] and b["high"] >= level["lower"]
         full = b["open_time"] >= level["available_at"]
         if touch and not full:
@@ -482,13 +516,13 @@ def level_lifecycle(level, bars, cutoff, timeframe):
         if b["close"] < level["lower"] if level["side"] == "support" else b["close"] > level["upper"]:
             broken = b
             break
-    if not broken and any(b['close_time'] <= cutoff and prefix_known[b['id']] > cutoff for b in bars):
+    if not broken and missing:
         return dict(status='needs_level_history',touch_episodes=None,first_touch_bar_id=None,
                     broken_at=None,break_available_at=None,partial_bar_intersection_ids=partial,role_reversal=None,
                     freshness_scope='closed_prefix_unavailable_at_cutoff; later_receipt_cannot_backdate_role')
     return dict(status="broken_original_role" if broken else "active_original_role", touch_episodes=episodes,
                 first_touch_bar_id=first, broken_at=stamp(broken["close_time"]) if broken else None,
-                break_available_at=stamp(prefix_known[broken['id']]) if broken else None,
+                break_available_at=stamp(prefix_known[broken['id']] if prefix_known is not None else broken['close_time']) if broken else None,
                 partial_bar_intersection_ids=partial,
                 role_reversal="requires_new_context_and_identity" if broken else None,
                 freshness_scope="observable_full_bars_after_level_available_at; formation bars excluded")
@@ -524,8 +558,7 @@ def own_lifecycle(level, histories, cutoff):
 
 def obstacle_known_at(level, review):
     """A later method review cannot erase an already observable price obstacle."""
-    return max(level['available_at'],instant(review.get('obstacle_available_at',
-        review.get('effective_available_at',stamp(level['available_at']))),'level.obstacle_available_at'))
+    return level['available_at']
 
 
 def select_target(request, levels, reviews, bars, rows, timeframe, terminated_at=None, histories=None):
@@ -620,10 +653,9 @@ def select_target(request, levels, reviews, bars, rows, timeframe, terminated_at
     out["remaining_distance"] = dec(near-bars[end]["close"] if bull else bars[end]["close"]-near)
     # Never replace a reached nearest target with a farther one in this scenario.
     live_bars=[b for b in bars[start:end+1] if terminated_at is None or b["close_time"] <= terminated_at]
-    hit = next((b for b in live_bars if (b["high"] >= near if bull else b["low"] <= near)), None)
+    hit, kind = DECISIONS.first_reach(live_bars, target, bull)
     if hit:
-        intersection = hit["low"] <= target["upper"] and hit["high"] >= target["lower"]
-        out["first_reach"] = dict(bar_id=hit["id"], kind="range_intersection" if intersection else "gap_beyond_zone",
+        out["first_reach"] = dict(bar_id=hit["id"], kind=kind,
             within_bar=[stamp(hit["open_time"]), stamp(hit["close_time"])], available_at=rows[ids[hit['id']]]['available_at'], exact_time=None,
             execution_fill_proven=False)
         return {**out, "status": "consumed_reassess", "reason": "nearest_target_reached_since_scenario_start"}
@@ -677,8 +709,9 @@ def analyze_levels(request, supplied, bars, rows, timeframe, as_of, histories=No
     items = []
     for lid, level in levels.items():
         item = {k: dec(v) if isinstance(v, Decimal) else stamp(v) if isinstance(v, datetime) else v for k, v in level.items()}
-        item["validation"] = reviews[lid]
-        effective=obstacle_known_at(level,reviews[lid])
+        item['validation'] = reviews[lid]
+        effective = obstacle_known_at(level, reviews[lid])
+        reviews[lid]['obstacle_available_at'] = stamp(effective)
         effective_level = {**level,"available_at":max(effective,level["available_at"])}
         item["lifecycle"] = (own_lifecycle(effective_level,histories,as_of) if histories is not None else
                              level_lifecycle(effective_level,bars,as_of,timeframe))
@@ -783,15 +816,15 @@ def evaluate(request, bars, rows, levels, as_of, timeframe, own_timeframe_target
         base["events"].append({"type":"invalidation","at":stamp(invalid_bar["close_time"]),"available_at":stamp(available)})
     target=levels.get(a.get("target_level_id"))
     touched=False
-    base["target_touch"]=None
+    base.update(target_touch=None, target_reach=None)
     # A terminated setup cannot acquire new target events from later bars.
     active_bars=[b for b in bars[i:] if not invalid_bar or b["close_time"] <= invalid_bar["close_time"]]
     if target:
         target_edge=target["lower"] if bull else target["upper"]
         if (target["timeframe"] != timeframe and not own_timeframe_targets) or target["side"] != ("resistance" if bull else "support") or not beyond(target_edge):
             fail("target_must_be_a_known_level_ahead_on_same_timeframe","assessment.target_level_id")
-        hit=next((b for b in active_bars if (b["high"] >= target_edge if bull else b["low"] <= target_edge)),None)
-        touched=hit is not None
+        hit, kind = DECISIONS.first_reach(active_bars, target, bull)
+        touched = hit is not None
         if hit:
             # OHLC locates the touch within a bar; never invent its tick timestamp.
             touch_available=max(dependency,target["available_at"],instant(rows[ids.index(hit['id'])]['available_at'],'touch.prefix_available_at'))
@@ -799,13 +832,21 @@ def evaluate(request, bars, rows, levels, as_of, timeframe, own_timeframe_target
                    'by_confirmation' if hit['close_time'] <= confirmation else
                    'confirmation_availability_within_touch_bar' if hit['open_time'] < confirmation else
                    'after_confirmation')
-            base["target_touch"]={"bar_id":hit["id"],"bar_open_at":stamp(hit["open_time"]),"bar_close_at":stamp(hit["close_time"]),
-                "available_at":stamp(touch_available),"exact_time":None,"phase":phase,"price":dec(target_edge)}
-            base["events"].append({"type":"target_touch","at":None,"bar_id":hit["id"],"within_bar":[stamp(hit["open_time"]),stamp(hit["close_time"])],"available_at":stamp(touch_available)})
+            reach = dict(kind=kind, bar_id=hit['id'], bar_open_at=stamp(hit['open_time']),
+                         bar_close_at=stamp(hit['close_time']), available_at=stamp(touch_available),
+                         exact_time=None, phase=phase, threshold=dec(target_edge), execution_fill_proven=False)
+            if kind == 'range_intersection':
+                reach['price'] = dec(target_edge)
+                base['target_touch'] = reach
+            base['target_reach'] = reach
+            base['events'].append(dict(type='target_touch' if base['target_touch'] else 'target_gap',
+                                       at=None, bar_id=hit['id'], within_bar=[reach['bar_open_at'],reach['bar_close_at']],
+                                       available_at=reach['available_at']))
         base["next_known_level"]={"id":target["id"],"near_edge":dec(target_edge),"available_at":stamp(target["available_at"]),"source_refs":target["source_refs"]}
     else:
         base["missing_inputs"].append("next_known_target_level")
-    base["target_touched"]=touched
+    base['target_touched'] = base['target_touch'] is not None
+    base['target_consumed'] = touched
     base["intrabar_order_unknown_bar_ids"]=[]
     if target:
         stop=b0["low"] if bull else b0["high"]
@@ -816,10 +857,10 @@ def evaluate(request, bars, rows, levels, as_of, timeframe, own_timeframe_target
     stop=b0["low"] if bull else b0["high"]
     condition={"operator":"closed_close_below" if bull else "closed_close_above","price":dec(stop),"timeframe":timeframe}
     if base["status"] in ["candidate","pending_confirmation","confirmed_under_selected_profile"] and not touched:
-        base["conditional_scenarios"].append({"kind":"continuation","condition":"strict_confirmation_available_and_not_invalidated_and_target_not_already_touched",
+        base["conditional_scenarios"].append({"kind":"continuation","condition":"all_readiness_checks_pass_and_target_unconsumed",
             "confirmation_timeframe":timeframe,"invalidation_condition":condition,"next_known_level":base["next_known_level"],
             "remaining_uncertainty":["higher_timeframe_context","entry_method","execution_costs_and_risk"],"entry_price":None,"order":None})
-    base["conditional_scenarios"].append({"kind":"reassess_or_wait","condition":"invalidation_or_target_touch_or_incomplete_or_unmatched_template",
+    base["conditional_scenarios"].append({"kind":"reassess_or_wait","condition":"invalidation_or_target_reach_or_incomplete_or_unmatched_template",
         "confirmation_timeframe":timeframe,"invalidation_condition":condition,"next_known_level":base["next_known_level"],
         "remaining_uncertainty":["a_separate_opposite_setup_is_required_for_reversal"],"order":None})
     return base
@@ -1009,6 +1050,32 @@ def historical_context_gate(assessed, payload, levels, level_review):
         if effective is not None:
             available = max(available, instant(effective, 'level.effective_available_at'))
         dependencies.append((role, available))
+    # A closed but unreceived pre-origin bar is not historical evidence.
+    # Check every role independently. Never inspect a later candle's price.
+    for series in [payload['series']] + payload.get('structure_analysis', {}).get('higher_series', []):
+        latest = None
+        received = None
+        for row in series['bars']:
+            close = instant(row['close_time'], 'bar.close_time')
+            if close > freeze:
+                break
+            if row['is_closed']:
+                latest = close
+                available_at = instant(row['available_at'], 'bar.available_at')
+                received = max(received, available_at) if received else available_at
+        role = 'origin_prefix_' + series['timeframe']
+        if received and received > freeze:
+            dependencies.append((role, received))
+        budget = payload.get('structure_analysis', {}).get('max_close_lag_seconds', {}).get(series['timeframe'])
+        if budget is not None:
+            closures = [(instant(g['from_close'],'gap'), instant(g['to_open'],'gap'))
+                        for g in series.get('declared_session_gaps', [])]
+            cursor = latest
+            for begin, end in sorted(closures):
+                if cursor is not None and begin <= cursor < end:
+                    cursor = min(end, freeze)
+            if cursor is None or (freeze-cursor).total_seconds() >= budget:
+                unavailable.append(role)
     late = [dict(role=role, available_at=stamp(at)) for role, at in dependencies if at > freeze]
     assessed['historical_context_gate'] = dict(
         status='retrospective_only' if late else 'dependencies_unavailable' if unavailable else 'known_at_origin', frozen_at=origin,
@@ -1018,11 +1085,33 @@ def historical_context_gate(assessed, payload, levels, level_review):
         assessed['conditional_scenarios'] = [c for c in assessed['conditional_scenarios'] if c['kind'] != 'continuation']
         if assessed.get('scenario_status') not in ['invalidated', 'reassess']:
             assessed['scenario_status'] = 'retrospective_only' if late else 'needs_context'
-        if assessed.get('target_touch'):
-            assessed['target_touch']['interpretation'] = 'retrospective_price_observation_not_a_prospective_target_result'
+        if assessed.get('target_reach'):
+            assessed['target_reach']['interpretation'] = 'retrospective_price_observation_not_a_prospective_target_result'
 
 
-def analyze(payload):
+def analyze(payload, *, optimize=True):
+    token = _lifecycle_scope.set({} if optimize else None)
+    try:
+        return DECISIONS.finalize(payload, _analyze(payload))
+    finally:
+        _lifecycle_scope.reset(token)
+
+
+def feed_quality(series, bars):
+    n = len(bars)
+    lag = [(b['available_at']-b['close_time']).total_seconds() for b in bars]
+    return dict(symbol=series['symbol'], market=series['market'], timeframe=series['timeframe'],
+                feed_id=series['feed_id'], price_basis=series['price_basis'], bars=n,
+                no_wicks=sum(b['high']==max(b['open'],b['close']) and b['low']==min(b['open'],b['close']) for b in bars),
+                flat=sum(b['low']==b['high'] for b in bars),
+                observed_time_gaps=sum(a['close_time']!=b['open_time'] for a,b in zip(bars,bars[1:])),
+                availability_basis=series.get('availability_basis','provided_unverified'),
+                delayed_bars=sum(t>0 for t in lag), max_lag_seconds=max(lag,default=None),
+                reference_only=series['price_basis'] in ('indicative_quote','aggregate_reference'),
+                liquidity_verified=False, spread_verified=False, execution_quote_verified=False)
+
+
+def _analyze(payload):
     """Return analytical data only. No mutations and no actions from source text."""
     result={"schema_version":1,"skill_version":VERSION,"contract_id":CONTRACT["contract_id"],
             "contract_sha256":hashlib.sha256(CONTRACT_BYTES).hexdigest(),"profile_id":PROFILE,
@@ -1053,7 +1142,8 @@ def analyze(payload):
             result['data_scope'].update(execution_quote_verified=False,
                 price_basis_scope='non_executable_reference' if s['price_basis'] in
                 ['indicative_quote','aggregate_reference'] else 'declared_basis_not_independently_verified')
-            result["candles"]=rows
+            result['feed_quality'] = feed_quality(s,bars)
+            result['candles']=rows
             result["observation"]={"last_closed_bar_id":bars[-1]["id"] if bars else None,"geometry_is_not_structural_master":True}
             result['method_scope'] = dict(
                 full_method_validated=False,
@@ -1075,10 +1165,14 @@ def analyze(payload):
                     fail('unsupported_target_hierarchy_profile','target_hierarchy.profile','unsupported')
                 if 'structure_analysis' not in payload or not isinstance(payload.get('level_analysis'),dict) or 'target_request' not in payload['level_analysis']:
                     fail('target_hierarchy_requires_structure_and_level_target_request','target_hierarchy')
-                prepared_ctx = context_review(payload['structure_analysis'],s,as_of,levels)
+                # Per-level role checks are filled from the time-specific inventories below.
+                prepared_ctx = context_review(payload['structure_analysis'],s,as_of,{})
                 decision = instant(prepared_ctx['decision_at'],'structure.decision') if prepared_ctx.get('decision_at') else as_of
                 histories = {}
                 for raw in [s]+payload['structure_analysis']['higher_series']:
+                    if raw is s:
+                        histories[s['timeframe']] = (bars,rows)
+                        continue
                     own, own_period, own_bars, _ = parse_series(raw,decision)
                     histories[own['timeframe']] = (own_bars,calculate(own_bars,own_period))
             if "level_analysis" in payload:
@@ -1199,7 +1293,8 @@ def analyze(payload):
                     if histories is not None:
                         assessed['target_hierarchy_gate'] = hierarchy['status']
                         ready = ready and hierarchy['direct_path_clear']
-                    assessed['structural_context_gate'] = 'consistent_with_profile' if ready else 'needs_context_or_level_review'
+                    aligned = ctx['status']=='aligned' and ctx['direction']==payload['assessment']['direction']
+                    assessed['structural_context_gate'] = 'consistent_with_profile' if aligned else 'needs_context_or_level_review'
                     if not ready:
                         assessed['conditional_scenarios'] = [c for c in assessed['conditional_scenarios'] if c['kind']!='continuation']
                         result['conditional_scenarios'] = assessed['conditional_scenarios']
@@ -1224,6 +1319,32 @@ def analyze(payload):
     return result
 
 
+def reference_review(payload, result=None):
+    """Explicit screening mode. Never merge suggestions into the fixed input."""
+    result = analyze(payload) if result is None else result
+    if result['issues']:
+        return dict(status='invalid_context', issues=result['issues'], frames=[])
+    spec=importlib.util.spec_from_file_location('trade_references', Path(__file__).with_name('references.py'))
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    request=payload.get('structure_analysis', {})
+    cutoff = instant(result.get('structural_context',{}).get('decision_at') or payload['as_of'], 'decision_at')
+    frames=[]
+    with localcontext() as arithmetic:
+        arithmetic.prec=50
+        for s in [payload['series']]+request.get('higher_series',[]):
+            _,period,bars,_=parse_series(s,cutoff)
+            rows=calculate(bars,period)
+            frame=module.scan(s,bars,rows,request.get('left_bars',2),request.get('right_bars',2),PIVOTS,stamp,dec,MAX_LEVELS)
+            frame['feed_quality']=feed_quality(s,bars)
+            if not any(row['baseline_atr'] and Decimal(row['baseline_atr'])>0 for row in rows):
+                frame['status']='insufficient_volatility_history'
+            frames.append(frame)
+    return dict(status='review_only' if all(f['status']=='review_only' for f in frames) else 'incomplete_review',
+                cutoff=stamp(cutoff), frames=frames, eligible_for_target_selection=False,
+                scope='Closed-bar hypotheses. Preserve all known obstacles and supply independently reviewed level evidence.')
+
+
 def no_duplicates(pairs):
     result={}
     for key,value in pairs:
@@ -1244,6 +1365,9 @@ def reject_float(value):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input",help="Explicit local JSON file; '-' reads stdin. No paths are read from payload fields.")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--compact',action='store_true',help='Decision projection with full report digest')
+    mode.add_argument('--references',action='store_true',help='Review reference candles on all supplied timeframes')
     args=parser.parse_args()
     try:
         if args.input == "-":
@@ -1255,9 +1379,16 @@ def main():
             fail("input_too_large","input")
         payload=json.loads(raw.decode("utf-8-sig"),object_pairs_hook=no_duplicates,parse_constant=reject_constant,parse_float=reject_float)
         result=analyze(payload)
+        if args.references and not result['issues']:
+            result['reference_review'] = reference_review(payload, result)
+        if args.compact:
+            result = DECISIONS.compact(result)
     except (OSError,UnicodeError,json.JSONDecodeError,InputIssue,RecursionError,ValueError) as exc:
         result={"schema_version":1,"status":"invalid_input","conditional_scenarios":[],"order":None,
                 "issues":[{"code":exc.code if isinstance(exc,InputIssue) else "unreadable_or_invalid_json","path":"input"}]}
+        result=DECISIONS.finalize({},result)
+        if args.compact:
+            result=DECISIONS.compact(result)
     if hasattr(sys.stdout,"reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result,ensure_ascii=False,indent=2))

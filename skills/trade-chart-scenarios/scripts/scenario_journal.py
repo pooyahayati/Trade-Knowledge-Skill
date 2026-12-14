@@ -66,7 +66,7 @@ def record(directory,value,_clock=None):
     payload=dict(schema_version=1,kind='prospective_scenario_watch',profile=PROFILE,scope=SCOPE,
         recorded_at=J.stamp(clock),plan=value,bars_required=count,analysis=result,
         analysis_sha256=digest(result),plan_sha256=digest(value),
-        engine_sha256={p.name:J.sha(p) for p in [HERE/'analyze.py',HERE/'pivots.py',HERE/'structure.py',Path(__file__)]},
+        engine_sha256={p.name:J.sha(p) for p in [HERE/'analyze.py',HERE/'decision.py',HERE/'pivots.py',HERE/'structure.py',Path(__file__)]},
         **LIMITS)
     path=Path(directory)/'decision.json';J.write_new(path,payload)
     # A second, non-replacing receipt timestamps completion of publication.
@@ -85,7 +85,7 @@ def validate_decision(d):
     count=validate_plan(d['plan'],J.instant(d['recorded_at']))
     if type(d['bars_required']) is not int or d['bars_required']!=count:raise ValueError('invalid_bar_count')
     if digest(d['plan'])!=d['plan_sha256'] or digest(d['analysis'])!=d['analysis_sha256']:raise ValueError('snapshot_hash_mismatch')
-    fields(d['engine_sha256'],'analyze.py pivots.py structure.py scenario_journal.py')
+    fields(d['engine_sha256'],'analyze.py decision.py pivots.py structure.py scenario_journal.py')
     for h in d['engine_sha256'].values():source_hash(h)
     r=d['analysis'];s=d['plan']['analysis_input']['series']
     if r.get('issues') or r.get('order') is not None or r.get('as_of')!=J.stamp(J.instant(d['plan']['analysis_input']['as_of'])) or any(r.get('data_scope',{}).get(k)!=s[k] for k in ['symbol','feed_id','timeframe']):raise ValueError('analysis_snapshot_mismatch')

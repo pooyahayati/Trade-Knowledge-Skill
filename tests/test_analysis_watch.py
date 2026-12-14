@@ -88,7 +88,7 @@ else:
                 r=fake_engine(x)
                 if gate=='history':r['assessment']['historical_context_gate']['prospective_eligible']=False
                 if gate=='level':r['assessment']['level_and_target_gate']='needs_review'
-                if gate=='structure':r['structural_context']['scenario_ready']=False
+                if gate=='structure':r['structural_context'].update(status='pattern_unresolved',scenario_ready=False)
                 if gate=='target':r['target_hierarchy']['structural_target_contract_consistent']=False
                 if gate=='path':r['target_hierarchy']['direct_path_clear']=False
                 return r
@@ -134,7 +134,7 @@ else:
         p,u=fixtures()
         def fake(x):
             r=fake_engine(x);n=int(x['series']['bars'][-1]['id'])
-            if n>=42:r['structural_context']['scenario_ready']=False
+            if n>=42:r['structural_context'].update(status='pattern_unresolved',scenario_ready=False)
             if n>=43:
                 r['assessment']['target_touched']=True
                 r['assessment']['target_touch']=dict(bar_id='43',bar_open_at='2020-01-01T00:43:00Z',bar_close_at='2020-01-01T00:44:00Z',available_at=x['as_of'],price='110')

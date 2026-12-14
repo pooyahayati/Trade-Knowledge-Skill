@@ -175,7 +175,10 @@ class HierarchyTests(unittest.TestCase):
         p=fixture();p['level_analysis']['target_request']['scenario_start_bar_id']='150'
         p['level_analysis']['evidence'][0]['context_available_at']='2020-01-01T02:40:00Z'
         r=self.run_case(p)
-        self.assertIsNone(r['target_hierarchy']['structural_target']['selected'])
+        h=r['target_hierarchy']
+        self.assertEqual(h['structural_target']['selected']['id'],'structural')
+        self.assertEqual(h['structural_target']['status'],'needs_structure_review')
+        self.assertFalse(h['direct_path_clear'])
         self.assertIn('level_availability_predates_confirmation_or_context',r['level_analysis']['levels'][0]['validation']['issues'])
 
     def test_hierarchy_requires_explicit_structure_and_target_request(self):
@@ -237,7 +240,10 @@ class HierarchyTests(unittest.TestCase):
         def aligned(*args):
             result=original(*args);result.update(status='aligned',direction='up');return result
         with patch.object(engine,'context_review',side_effect=aligned):
-            self.assertTrue(self.run_case(p)['structural_context']['scenario_ready'])
+            before=self.run_case(p)
+            self.assertTrue(before['decision']['checks']['structure'])
+            self.assertFalse(before['structural_context']['scenario_ready'])
+            self.assertIn('source_linked_review',before['decision']['unmet_gates'])
             p['levels'].append(level(p,'near','108','109',tf='M1',at=176))
             r=self.run_case(p)
             self.assertFalse(r['structural_context']['scenario_ready'])

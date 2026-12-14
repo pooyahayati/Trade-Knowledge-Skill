@@ -27,11 +27,18 @@ for rel in m['public_files']:
             assert q.is_relative_to(ROOT) and q.is_file(),(rel,target)
             links+=1
 skill=ROOT/'skills/trade-chart-scenarios'
+for name,expected in read(skill/'references/provenance.json')['files_sha256'].items():
+    assert sha(skill/name)==expected,name
+    p=skill/name
+    decoded=p.read_text(encoding='utf-8')
+    if p.suffix=='.json':
+        decoded=json.dumps(json.loads(decoded),ensure_ascii=False)
+    assert not re.search(r'[\u0600-\u06ff]|\.fa\.md|workbook_interpretation',decoded),name
 for row in read(skill/'assets/conformance/index.json')['fixtures']:
     assert sha(skill/'assets/conformance'/row['file'])==row['sha256']
 for row in read(skill/'references/provenance.json')['snapshots']:
     assert sha(skill/'references'/row['file'])==row['sha256'],row['file']
 for row in read(skill/'references/DATA-PROVENANCE.json')['files']:
     assert sha(ROOT/row['file'])==row['sha256'],row['file']
-assert '0.17.0' in (skill/'SKILL.md').read_text(encoding='utf-8')
+assert '0.18.0' in (skill/'SKILL.md').read_text(encoding='utf-8')
 print(json.dumps({'status':'passed','files':len(m['public_files']),'portable_links':links,'variant':'public','original_user_documents_included':False}))

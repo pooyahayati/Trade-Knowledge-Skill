@@ -4,48 +4,53 @@
     {
       "id": "X-PIVOT-B3",
       "source_id": "H01",
-      "sheet": "پیوت",
+      "sheet": "Pivots",
       "cell": "B3",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0"
+      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-SEM-TREND-B2",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B2",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0"
+      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-SEM-TREND-B8",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B8",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0"
+      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-SEM-TIME-B3",
       "source_id": "H01",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B3",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0"
+      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-SEM-TIME-B6",
       "source_id": "H01",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B6",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0"
+      "workbook_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
+      "sheet_is_english_alias": true
     },
     {
       "id": "USER-PIVOT-20261025",
       "kind": "explicit_user_decision",
       "date": "2026-10-25",
-      "text_fa_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
+      "text_en_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
       "effect": "Trex is primary; MACD phase and 38.2 percent retracement are auxiliary, not mandatory AND conditions",
       "scope": "Pivot method precedence only; not approval of every chart label, performance, master selection or parameter"
     },

@@ -141,7 +141,9 @@ class StructureTests(unittest.TestCase):
             value=real(*args);value['level_and_target_gate']='consistent_with_supplied_context';return value
         with patch.object(engine,'context_review',return_value={'status':'aligned','direction':'up'}),patch.object(engine,'evaluate',side_effect=assessed):
             r=engine.analyze(p)
-        self.assertTrue(r['structural_context']['scenario_ready'])
+        self.assertTrue(r['decision']['checks']['structure'])
+        self.assertFalse(r['structural_context']['scenario_ready'])
+        self.assertIn('source_linked_review',r['decision']['unmet_gates'])
 
     def test_quiet_old_structure_is_not_current_direction(self):
         r=self.scan([100,110,102,115,108,109]+[109]*10,max_age=4)
