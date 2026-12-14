@@ -5,50 +5,56 @@
     {
       "id": "X-TREND-B2",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B2",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted."
+      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TREND-B3",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B3",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted."
+      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TREND-B4",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B4",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted."
+      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TREND-B5",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B5",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted."
+      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TREND-B7",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B7",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted."
+      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TREND-B8",
       "source_id": "H01",
-      "sheet": "روند",
+      "sheet": "Trend",
       "cell": "B8",
       "text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted."
+      "review": "Text from previously extracted workbook; current original SHA256 reverified. Embedded figures not reinterpreted.",
+      "sheet_is_english_alias": true
     },
     {
       "id": "DESIGN-STRUCTURE-01",
@@ -78,8 +84,8 @@
   "corrections_proposed": [
     {
       "cells": [
-        "روند!B2",
-        "روند!B3"
+        "Trend!B2",
+        "Trend!B3"
       ],
       "issue": "Three directional standard candles or a 2.5 ATR move are not sufficient proof of a swing-defined trend; 2.5 ATR movement and 3 ATR leg are different hypotheses.",
       "proposal": "Separate movement, leg, local extrema and protected structural trend; define a threshold profile before calibration.",
@@ -87,8 +93,8 @@
     },
     {
       "cells": [
-        "روند!B3",
-        "روند!B5"
+        "Trend!B3",
+        "Trend!B5"
       ],
       "issue": "Visual degree angles vary with zoom, aspect ratio and linear/log price scaling.",
       "proposal": "Use time-indexed, volatility-normalized slope if quantified strength is later needed; do not treat 45 degrees as scale-invariant balance.",
@@ -96,8 +102,8 @@
     },
     {
       "cells": [
-        "روند!B4",
-        "روند!B7"
+        "Trend!B4",
+        "Trend!B7"
       ],
       "issue": "Three times range depth and 80 percent ranging are unverified generalizations.",
       "proposal": "Label as hypotheses, define range and sampling method, then test out of sample with costs.",
@@ -105,7 +111,7 @@
     },
     {
       "cells": [
-        "تایم فریم!B6"
+        "Timeframes!B6"
       ],
       "issue": "Four stalled candles alone cannot establish a higher-timeframe identity.",
       "proposal": "Review source timeframe and its own closed structure; retain original level identity.",

@@ -34,7 +34,9 @@ class SemanticReferenceTests(unittest.TestCase):
         for level in p['levels']: level['available_at'] = '2026-10-25T01:00:00Z'
         p['assessment']['context_available_at'] = '2026-10-25T01:00:00Z'
         out = engine.analyze(p)
-        self.assertIn('continuation', [x['kind'] for x in out['conditional_scenarios']])
+        self.assertNotIn('continuation', [x['kind'] for x in out['conditional_scenarios']])
+        self.assertFalse(out['decision']['ready'])
+        self.assertTrue(out['decision']['checks']['historical_context'])
         self.assertTrue(out['assessment']['historical_context_gate']['prospective_eligible'])
 
     def test_bearish_late_target_does_not_bypass_time_gate(self):

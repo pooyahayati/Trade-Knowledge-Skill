@@ -1,6 +1,6 @@
 interface:
-  display_name: "تحلیل نمودار و سناریوی معاملاتی"
-  short_description: "تحلیل نمودار، اعتبارسنجی سطح و هدف و سناریوی مشروط معاملاتی"
-  default_prompt: "با مهارت `$trade-chart-scenarios` این نمودار را تحلیل کن و مشاهده، وضعیت تأیید، سناریوهای مشروط و محدودیت داده را جدا توضیح بده."
+  display_name: "Price Action and Trade Scenarios"
+  short_description: "Review forex and crypto structure, pivots and targets"
+  default_prompt: "Use $trade-chart-scenarios to review this chart, explain scenario readiness and identify the nearest obstacle, invalidation and next check."
 policy:
   allow_implicit_invocation: true

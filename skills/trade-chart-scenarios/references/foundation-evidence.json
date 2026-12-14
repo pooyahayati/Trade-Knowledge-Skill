@@ -7,331 +7,364 @@
       "id": "X-TRADE-B6",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "ترید",
+      "sheet": "Trading",
       "cell": "B6",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TRADE-B7",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "ترید",
+      "sheet": "Trading",
       "cell": "B7",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TRADE-B8",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "ترید",
+      "sheet": "Trading",
       "cell": "B8",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TRADE-B9",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "ترید",
+      "sheet": "Trading",
       "cell": "B9",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TRADE-B10",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "ترید",
+      "sheet": "Trading",
       "cell": "B10",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B2",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B2",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B3",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B3",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B4",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B4",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B5",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B5",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B6",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B6",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B7",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B7",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B8",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B8",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B9",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B9",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B11",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B11",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B12",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B12",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B13",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B13",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-CANDLE-B15",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "کندل",
+      "sheet": "Candles",
       "cell": "B15",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TIME-B2",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B2",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TIME-B3",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B3",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TIME-B5",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B5",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TIME-B6",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B6",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TIME-B7",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "تایم فریم",
+      "sheet": "Timeframes",
       "cell": "B7",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-PIVOT-B3",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "پیوت",
+      "sheet": "Pivots",
       "cell": "B3",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-PIVOT-B4",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "پیوت",
+      "sheet": "Pivots",
       "cell": "B4",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-PIVOT-B7",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "پیوت",
+      "sheet": "Pivots",
       "cell": "B7",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-PIVOT-B9",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "پیوت",
+      "sheet": "Pivots",
       "cell": "B9",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-PIVOT-B10",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "پیوت",
+      "sheet": "Pivots",
       "cell": "B10",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-BREAK-B2",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "شکست",
+      "sheet": "Breakouts",
       "cell": "B2",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-BREAK-B3",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "شکست",
+      "sheet": "Breakouts",
       "cell": "B3",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-BREAK-B4",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "شکست",
+      "sheet": "Breakouts",
       "cell": "B4",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-BREAK-B5",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "شکست",
+      "sheet": "Breakouts",
       "cell": "B5",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-GAP-B4",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "گپ",
+      "sheet": "Gaps",
       "cell": "B4",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "X-TRIGGER-B5",
       "parent_source_id": "H01",
       "kind": "user_authored_workbook_note",
-      "sheet": "تریگر",
+      "sheet": "Triggers",
       "cell": "B5",
       "source_sha256": "33a91a5d932547198ef86b1713687165a1ee5c19ade85b13714d29a60630ace0",
       "original_text_omitted": "Verbatim wording is retained only in the private evidence archive. Source identity, rule effect, and scope are preserved.",
-      "interpretation_status": "source_note_not_automatically_validated_rule"
+      "interpretation_status": "source_note_not_automatically_validated_rule",
+      "sheet_is_english_alias": true
     },
     {
       "id": "TREX-14",
@@ -339,8 +372,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/14",
       "site_id": 14,
       "original_question_number": 14,
-      "topic_fa": "زمان انتظار",
-      "summary_fa": "پاسخ، تعیین تعداد دقیق کندل‌های بعدی از چند دامنهٔ قبلی را رد می‌کند.",
+      "topic": "Waiting time",
+      "summary": "Prior ranges cannot determine the exact future bar count.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -358,8 +391,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/19",
       "site_id": 19,
       "original_question_number": 19,
-      "topic_fa": "کندل جاری",
-      "summary_fa": "در محاسبهٔ شرح‌داده‌شده، کندل روز جاری کنار گذاشته می‌شود و پرشدن دامنهٔ روزانه الزام نیست.",
+      "topic": "Current candle",
+      "summary": "Exclude the current daily candle. The expected range need not be completed.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -379,8 +412,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/21",
       "site_id": 21,
       "original_question_number": 21,
-      "topic_fa": "تفکیک کمیت‌ها",
-      "summary_fa": "پاسخ، میانگین دامنهٔ روزانه، میانگین دامنهٔ واقعی و توان حرکتی اختصاصی را دارای فرمول‌های جدا معرفی می‌کند.",
+      "topic": "Units",
+      "summary": "ADR, ATR and the proprietary movement-potential measure use distinct formulas.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -398,8 +431,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/22",
       "site_id": 22,
       "original_question_number": 22,
-      "topic_fa": "واحد طلا",
-      "summary_fa": "نمونهٔ عددی طلا به تعداد رقم و پیپ وابسته بیان شده؛ مشخصات قرارداد در متن کامل نیست.",
+      "topic": "Gold quotation",
+      "summary": "The gold example depends on pip units and lacks full contract details.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -420,8 +453,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/23",
       "site_id": 23,
       "original_question_number": 23,
-      "topic_fa": "فرضیهٔ تعادل",
-      "summary_fa": "متن، فرضیهٔ بازگشت نوسان به تعادل و مثال‌هایی از تعداد کندل‌ها دارد؛ پرسش و چند پاسخ در یک متن به هم چسبیده‌اند.",
+      "topic": "Equilibrium hypothesis",
+      "summary": "Mean reversion is a hypothesis. The archived text mixes several discussions.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -442,8 +475,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/25",
       "site_id": 25,
       "original_question_number": 25,
-      "topic_fa": "نمونه‌های توان حرکتی",
-      "summary_fa": "نمونه‌های یورو، ین و طلا ارائه شده‌اند. تبدیل واحد و حسابِ مثال طلا ناسازگار است؛ متن به فرمول عمومی قابل اجرا تبدیل نشده است.",
+      "topic": "Cross-asset examples",
+      "summary": "Cross-asset examples include a gold unit discrepancy. No universal conversion was inferred.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -464,8 +497,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/26",
       "site_id": 26,
       "original_question_number": 26,
-      "topic_fa": "مثال بیت‌کوین",
-      "summary_fa": "در پاسخ به مثال قیمت ۵۱۰۰ دلار، دامنهٔ روزانه حدود ۳۰۰۰ دلار تأیید شده است؛ این مقیاس با فرمول ۰٫۶۶ درصدی اکسل یکسان نیست.",
+      "topic": "Bitcoin scale",
+      "summary": "The Bitcoin example uses a scale inconsistent with the workbook 0.66 percent estimate.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -487,8 +520,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/30",
       "site_id": 30,
       "original_question_number": 30,
-      "topic_fa": "تعداد کندل نمونه",
-      "summary_fa": "پاسخ تصریح می‌کند اعداد ۹ و ۲۶ مثال بوده‌اند و تعداد دقیق، منظور قاعده نبوده است.",
+      "topic": "Sample counts",
+      "summary": "The 9 and 26 bar counts are examples.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -508,8 +541,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/32",
       "site_id": 32,
       "original_question_number": 32,
-      "topic_fa": "تلورانس و توان حرکتی",
-      "summary_fa": "تلورانس ۲۰ درصد در روش و جدا بودن فرمول توان حرکتی بیان شده است؛ تناسب میان بازه‌ها ادعای روش است.",
+      "topic": "Tolerance",
+      "summary": "The 20 percent tolerance belongs to the method. Movement potential has its own formula.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -529,8 +562,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/43",
       "site_id": 43,
       "original_question_number": 43,
-      "topic_fa": "بدنه و سایه",
-      "summary_fa": "تقسیم ثابت نصف بدنه و نصف سایه رد شده و برای ادعای آماری، بررسی مستقل درخواست شده است.",
+      "topic": "Body and wick",
+      "summary": "No fixed 50/50 body-to-wick rule is established.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -548,8 +581,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/45",
       "site_id": 45,
       "original_question_number": 45,
-      "topic_fa": "دوره و بازه",
-      "summary_fa": "در مقایسهٔ میانگین‌های کوتاه و بلند، بازهٔ کندل ثابت است و دورهٔ محاسبه تغییر می‌کند.",
+      "topic": "Period length",
+      "summary": "Change the averaging period while keeping the candle timeframe fixed.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -569,8 +602,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/52",
       "site_id": 52,
       "original_question_number": 52,
-      "topic_fa": "باقی‌ماندهٔ دامنه",
-      "summary_fa": "تکمیل مکانیکی فاصلهٔ مانده تا میانگین رد شده است؛ ادامهٔ متن چند گفتگو و تفسیر مشروط را مخلوط دارد.",
+      "topic": "Remaining range",
+      "summary": "Price need not complete the distance to the average.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -591,8 +624,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/53",
       "site_id": 53,
       "original_question_number": 53,
-      "topic_fa": "خواندن اندیکاتور",
-      "summary_fa": "دو عدد متفاوت برای میانگین و توان حرکتی معرفی شده‌اند. این‌ها برچسب‌های متفاوت اندیکاتورند.",
+      "topic": "Separate readings",
+      "summary": "Volatility and movement potential are separate readings.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -612,8 +645,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/55",
       "site_id": 55,
       "original_question_number": 55,
-      "topic_fa": "تقریب کاربردی",
-      "summary_fa": "منبع گاهی دو کمیت را در کاربرد نزدیک فرض می‌کند؛ این فرض، همانیِ ریاضی دو فرمول نیست.",
+      "topic": "Approximation",
+      "summary": "Similar uses do not establish numerical equivalence.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -634,8 +667,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/61",
       "site_id": 61,
       "original_question_number": 62,
-      "topic_fa": "جهت از اختلاف دو عدد",
-      "summary_fa": "پاسخ، برداشت مستقیم جهت صعود یا نزول از اختلاف میانگین و توان حرکتی را رد می‌کند.",
+      "topic": "Directional inference",
+      "summary": "Their difference does not determine bullish or bearish direction.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -653,8 +686,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/64",
       "site_id": 64,
       "original_question_number": 65,
-      "topic_fa": "کمبود تاریخچه",
-      "summary_fa": "محدودیت تاریخی دادهٔ هفتگی و ماهانه و استفاده از تقریب در اندیکاتور آموزشی توضیح داده شده است.",
+      "topic": "Limited history",
+      "summary": "The educational indicator approximates sparse weekly and monthly history.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -674,8 +707,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/75",
       "site_id": 75,
       "original_question_number": 76,
-      "topic_fa": "نام دو فرمول",
-      "summary_fa": "دو تعریف جدا تأکید شده و کاربرد بیشتر میانگین دامنهٔ واقعی بیان شده است.",
+      "topic": "Use of ATR",
+      "summary": "Two measures are distinguished. ATR is used more often.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -693,8 +726,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/84",
       "site_id": 84,
       "original_question_number": 85,
-      "topic_fa": "ضرایب بازه‌ای",
-      "summary_fa": "پاسخ صریحاً ضرایب روزانه به چهارساعته و سایر بازه‌ها را مربوط به توان حرکتی می‌داند، نه محاسبهٔ میانگین دامنهٔ واقعی.",
+      "topic": "Timeframe coefficients",
+      "summary": "Cross-timeframe coefficients concern movement potential only.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -712,8 +745,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/96",
       "site_id": 96,
       "original_question_number": 98,
-      "topic_fa": "تناسب بازه‌ها",
-      "summary_fa": "رابطهٔ افزایش چهاربرابری زمان و دوبرابری دامنه به‌عنوان مشاهدهٔ تجربی معرفی شده؛ علت اثبات‌شده ارائه نشده است.",
+      "topic": "Time scaling",
+      "summary": "The time-to-range scaling is an empirical observation.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -733,8 +766,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/124",
       "site_id": 124,
       "original_question_number": 128,
-      "topic_fa": "کاربرد دو معیار",
-      "summary_fa": "میان انتظار کلی توان حرکتی و استفادهٔ محاسباتی از میانگین دامنهٔ واقعی تمایز گذاشته شده است.",
+      "topic": "Range expectations",
+      "summary": "Distinguish general expectations from numerical ATR calculations.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -754,8 +787,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/129",
       "site_id": 129,
       "original_question_number": 133,
-      "topic_fa": "کاربرد و خطای حساب",
-      "summary_fa": "پاسخ دربارهٔ دو معیار توضیح می‌دهد؛ در مثال هدف، سه برابر ۱۳ به‌اشتباه ۴۹ نوشته شده است.",
+      "topic": "Target arithmetic",
+      "summary": "The target example contains an arithmetic error. Three times 13 is 39.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -776,8 +809,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/144",
       "site_id": 144,
       "original_question_number": 148,
-      "topic_fa": "مرزهای تقریبی کندل",
-      "summary_fa": "پاسخ حدود دسته‌بندی کندل‌ها را تقریبی می‌داند و مرزبندی کاملاً مطلق را توصیه نمی‌کند.",
+      "topic": "Threshold uncertainty",
+      "summary": "Candle class boundaries are approximate in the source.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -797,8 +830,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/171",
       "site_id": 171,
       "original_question_number": 176,
-      "topic_fa": "نوسان اخیر و توان کلی",
-      "summary_fa": "منبع، میانگین دامنهٔ واقعی را برای وضعیت اخیر و توان حرکتی را برای دید کلی شرح می‌دهد.",
+      "topic": "Recent conditions",
+      "summary": "ATR describes recent conditions. Movement potential provides broader context.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -818,8 +851,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/262",
       "site_id": 262,
       "original_question_number": 272,
-      "topic_fa": "انتخاب معیار در لحظه",
-      "summary_fa": "برای تصمیم در لحظه، استفاده از میانگین دامنهٔ واقعی توصیه شده است.",
+      "topic": "Current decisions",
+      "summary": "The answer favors ATR for current decisions.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -839,8 +872,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/305",
       "site_id": 305,
       "original_question_number": 307,
-      "topic_fa": "میانگین ترکیبی",
-      "summary_fa": "پاسخ یک ترکیب وزنی از دوره‌های متعدد و ترکیب تکمیلی روزانه را نشان می‌دهد. همهٔ فراخوانی‌های نمایش‌داده‌شده از کندل قبلی استفاده می‌کنند.",
+      "topic": "Weighted averages",
+      "summary": "The multi-period weighted example uses previous candles.",
       "role": "site_attributed_answer",
       "extraction_mode": "text_with_code",
       "retrieval_method": "visible_browser_page_text",
@@ -862,8 +895,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/373",
       "site_id": 373,
       "original_question_number": 378,
-      "topic_fa": "تاریخچهٔ ناکافی",
-      "summary_fa": "برای محاسبهٔ هفتگی و ماهانه، کمبود دادهٔ اندیکاتور آموزشی و راه‌حل‌های جایگزین ذکر شده‌اند.",
+      "topic": "Historical limits",
+      "summary": "Sparse weekly and monthly history requires explicit alternatives.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -883,8 +916,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/709",
       "site_id": 709,
       "original_question_number": 767,
-      "topic_fa": "کاربرد توان حرکتی در لگ",
-      "summary_fa": "پاسخ در زمینهٔ لگ، استفاده از توان حرکتی را می‌پذیرد و تلورانس آن را با میانگین یکی نمی‌داند.",
+      "topic": "Leg tolerance",
+      "summary": "Leg analysis uses a distinct tolerance for movement potential.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -905,8 +938,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/839",
       "site_id": 839,
       "original_question_number": 904,
-      "topic_fa": "گام و توان حرکتی",
-      "summary_fa": "منبع مبنای اصلی گام را توان حرکتی معرفی می‌کند و استفاده از میانگین را وابسته به شرایط می‌داند.",
+      "topic": "Movement step",
+      "summary": "Movement potential is the primary step reference. ATR use is conditional.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -926,8 +959,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/928",
       "site_id": 928,
       "original_question_number": 997,
-      "topic_fa": "اصلاح تعریف شکست",
-      "summary_fa": "پاسخ، انتساب بسته‌شدن کندل شکست به توان حرکتی را اشتباه گفتاری اعلام می‌کند؛ میان شکست نوع اول، نفوذ نوع دوم و گام‌های لول‌بندی تفکیک می‌کند.",
+      "topic": "Correction",
+      "summary": "The source corrects a verbal attribution and separates breakout, penetration and level spacing.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -948,8 +981,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/131",
       "site_id": 131,
       "original_question_number": 135,
-      "topic_fa": "شناخت و ورود",
-      "summary_fa": "شناخت خانوادهٔ کندل با ستاپ معامله یکی نیست و آرایش داخلی و زمینه باید جدا بررسی شوند.",
+      "topic": "Candle family",
+      "summary": "Candle shape requires contextual review before any setup.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -960,7 +993,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -969,8 +1002,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/136",
       "site_id": 136,
       "original_question_number": 141,
-      "topic_fa": "بازهٔ کندل",
-      "summary_fa": "کندل معمولاً با میانگین بازه‌ای که در آن باز و بسته می‌شود دسته‌بندی می‌شود؛ برای سایهٔ بلند و حرکت بسیار تند استثناهای روشی مطرح شده‌اند.",
+      "topic": "Timeframe ownership",
+      "summary": "Classify on the native timeframe and review long-shadow or rapid-move exceptions.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -981,7 +1014,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -990,8 +1023,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/138",
       "site_id": 138,
       "original_question_number": 143,
-      "topic_fa": "زمان رفت و برگشت",
-      "summary_fa": "نسبت زمان رفت و برگشت به‌عنوان فرضیهٔ قابل بررسی مطرح شده و قطعیت صددرصدی رد شده است.",
+      "topic": "Duration hypothesis",
+      "summary": "Outbound and return duration is a hypothesis without certainty.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1003,7 +1036,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1012,8 +1045,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/170",
       "site_id": 170,
       "original_question_number": 175,
-      "topic_fa": "حداکثر دو کندل",
-      "summary_fa": "پوشش برای مسیر معامله در لحظه حداکثر دو کندل است؛ تأخیر بیشتر می‌تواند ناحیه را باقی بگذارد ولی همان مجوز ورود در لحظه را نمی‌دهد.",
+      "topic": "Cover timing",
+      "summary": "A two-candle cover window concerns immediate use. Later cover can preserve a zone.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1022,7 +1055,7 @@
       "caveats": [],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1031,8 +1064,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/172",
       "site_id": 172,
       "original_question_number": 177,
-      "topic_fa": "طول و نام کندل",
-      "summary_fa": "داشتن طولی برابر کندل بلند با نام‌گذاری معنایی آن به‌عنوان کندل بلند یکسان دانسته نشده است.",
+      "topic": "Range versus role",
+      "summary": "Long range alone does not determine functional candle type.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1043,7 +1076,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1052,8 +1085,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/177",
       "site_id": 177,
       "original_question_number": 182,
-      "topic_fa": "پوشش با بسته‌شدن",
-      "summary_fa": "پوشش کندل مرجع باید با بسته‌شدن بیرون انتهای سایهٔ آن باشد؛ نفوذ صرف سایه کافی نیست.",
+      "topic": "Strict cover",
+      "summary": "Cover requires a close beyond the reference wick extreme.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1062,7 +1095,7 @@
       "caveats": [],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/132/مستر_کندل"
+        "https://www.trexacademy.ir/questions/tag/132/%D9%85%D8%B3%D8%AA%D8%B1_%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1071,8 +1104,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/189",
       "site_id": 189,
       "original_question_number": 194,
-      "topic_fa": "اولویت کندل مرجع",
-      "summary_fa": "پوشش کندل مرجع نسبت به روش خط فرضی اولویت دارد. این بخش به زمینهٔ تشخیص پیوت مربوط است.",
+      "topic": "Master candle",
+      "summary": "Prefer an actual reference candle over a hypothetical line.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1081,8 +1114,8 @@
       "caveats": [],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل",
-        "https://www.trexacademy.ir/questions/tag/136/مستر"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84",
+        "https://www.trexacademy.ir/questions/tag/136/%D9%85%D8%B3%D8%AA%D8%B1"
       ]
     },
     {
@@ -1091,8 +1124,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/192",
       "site_id": 192,
       "original_question_number": 197,
-      "topic_fa": "تقریبی بودن آستانهٔ مرجع",
-      "summary_fa": "آستانهٔ ۸۰ درصد به‌صورت تقریبی توضیح داده شده است؛ استناد به یک نسبت عمومی، اعتبار تجربی معاملاتی آن را ثابت نمی‌کند.",
+      "topic": "Dominance threshold",
+      "summary": "The 80 percent source threshold is approximate and unvalidated for performance.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1103,8 +1136,8 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل",
-        "https://www.trexacademy.ir/questions/tag/132/مستر_کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84",
+        "https://www.trexacademy.ir/questions/tag/132/%D9%85%D8%B3%D8%AA%D8%B1_%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1113,8 +1146,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/203",
       "site_id": 203,
       "original_question_number": 208,
-      "topic_fa": "جایگزین نکردن مرجع",
-      "summary_fa": "با وجود کندل مرجع، استفاده از خط فرضی به‌جای پوشش آن مجاز دانسته نشده است. مثال، تغییر کندل مرجع بعدی را هم مطرح می‌کند.",
+      "topic": "Reference priority",
+      "summary": "Use an available reference candle and review later candidates before substitution.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1125,7 +1158,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/136/مستر"
+        "https://www.trexacademy.ir/questions/tag/136/%D9%85%D8%B3%D8%AA%D8%B1"
       ]
     },
     {
@@ -1134,8 +1167,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/222",
       "site_id": 222,
       "original_question_number": 228,
-      "topic_fa": "توالی و نویز",
-      "summary_fa": "سه کندل هم‌جهت الزاماً متوالی نیستند؛ کندل مخالف با شرایط خاص می‌تواند نویز باشد.",
+      "topic": "Wave continuity",
+      "summary": "Three directional candles can be nonconsecutive if intervening noise is justified.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1146,7 +1179,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1155,8 +1188,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/240",
       "site_id": 240,
       "original_question_number": 247,
-      "topic_fa": "زمینه و تصحیح مثال",
-      "summary_fa": "پاسخ، زمینهٔ قبل از کندل را مؤثر می‌داند و یک تشخیص تصویری قبلی را نیز تصحیح می‌کند.",
+      "topic": "Context",
+      "summary": "Context changed the earlier visual interpretation.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1168,7 +1201,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/164/لانگبار"
+        "https://www.trexacademy.ir/questions/tag/164/%D9%84%D8%A7%D9%86%DA%AF%D8%A8%D8%A7%D8%B1"
       ]
     },
     {
@@ -1177,8 +1210,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/927",
       "site_id": 927,
       "original_question_number": 996,
-      "topic_fa": "زمان شناخت کندل",
-      "summary_fa": "کاربرد کندل آخرین تلاش در بازگشت بعدی به گره مطرح شده است؛ کاربرد آن پیش از حرکت اصلی تأیید نشده است.",
+      "topic": "Last attempt",
+      "summary": "Last-attempt candle use concerns a later return to the node.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1189,7 +1222,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1198,8 +1231,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/948",
       "site_id": 948,
       "original_question_number": 1018,
-      "topic_fa": "شکست تأییدشده",
-      "summary_fa": "تثبیت و تأیید پس از کندل شکست و وابستگی شمارش به بازهٔ ساختار توضیح داده شده است.",
+      "topic": "Confirmation",
+      "summary": "Stabilization and confirmation follow the breakout on the relevant structure scale.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1211,7 +1244,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/92/کندل"
+        "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84"
       ]
     },
     {
@@ -1220,8 +1253,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/797",
       "site_id": 797,
       "original_question_number": 857,
-      "topic_fa": "مرجع تثبیت‌شده",
-      "summary_fa": "میان پیوتِ پیش‌تر تثبیت‌شده و پیوت زندهٔ در حال تشکیل تفاوت گذاشته شده است.",
+      "topic": "Forming pivot",
+      "summary": "A settled pivot and a forming pivot are distinct.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1232,7 +1265,7 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/408/تایم_فریم"
+        "https://www.trexacademy.ir/questions/tag/408/%D8%AA%D8%A7%DB%8C%D9%85_%D9%81%D8%B1%DB%8C%D9%85"
       ]
     },
     {
@@ -1241,8 +1274,8 @@
       "canonical_url": "https://www.trexacademy.ir/questions/803",
       "site_id": 803,
       "original_question_number": 866,
-      "topic_fa": "بین دو بازه",
-      "summary_fa": "در مثالِ حرکت بین دو بازه، اولویت روش با بازهٔ بالاتر و لحاظ تلورانس است.",
+      "topic": "Timeframe priority",
+      "summary": "The example prioritizes the higher timeframe and its tolerance.",
       "role": "site_attributed_answer",
       "extraction_mode": "text",
       "retrieval_method": "visible_browser_page_text",
@@ -1254,14 +1287,14 @@
       ],
       "empirically_validated": false,
       "observed_on_listings": [
-        "https://www.trexacademy.ir/questions/tag/408/تایم_فریم"
+        "https://www.trexacademy.ir/questions/tag/408/%D8%AA%D8%A7%DB%8C%D9%85_%D9%81%D8%B1%DB%8C%D9%85"
       ]
     },
     {
       "id": "REF-ATR",
       "kind": "official_definition_reference",
       "canonical_url": "https://www.tradingview.com/support/solutions/43000501823-average-true-range-atr/",
-      "summary_fa": "تعریف دامنهٔ واقعی و میانگین آن؛ اندازه‌گیری نوسان و وابستگی به روش هموارسازی.",
+      "summary": "True range measures volatility. Smoothing affects ATR.",
       "reviewed_on": "2026-10-25",
       "role": "reference_documentation"
     },
@@ -1269,7 +1302,7 @@
       "id": "REF-REPAINT",
       "kind": "official_definition_reference",
       "canonical_url": "https://www.tradingview.com/pine-script-docs/concepts/repainting/",
-      "summary_fa": "تمایز محاسبات کندل باز، دادهٔ تاریخی و بازترسیم؛ تأیید باید با زمان دسترسی سازگار باشد.",
+      "summary": "Use closed, available data and distinguish historical plotting from live calculation.",
       "reviewed_on": "2026-10-25",
       "role": "reference_documentation"
     }
@@ -1344,7 +1377,7 @@
         ]
       },
       {
-        "url": "https://www.trexacademy.ir/questions/tag/92/کندل",
+        "url": "https://www.trexacademy.ir/questions/tag/92/%DA%A9%D9%86%D8%AF%D9%84",
         "site_ids": [
           131,
           136,
@@ -1362,7 +1395,7 @@
         ]
       },
       {
-        "url": "https://www.trexacademy.ir/questions/tag/164/لانگبار",
+        "url": "https://www.trexacademy.ir/questions/tag/164/%D9%84%D8%A7%D9%86%DA%AF%D8%A8%D8%A7%D8%B1",
         "site_ids": [
           240,
           274,
@@ -1375,7 +1408,7 @@
         ]
       },
       {
-        "url": "https://www.trexacademy.ir/questions/tag/136/مستر",
+        "url": "https://www.trexacademy.ir/questions/tag/136/%D9%85%D8%B3%D8%AA%D8%B1",
         "site_ids": [
           189,
           198,
@@ -1383,14 +1416,14 @@
         ]
       },
       {
-        "url": "https://www.trexacademy.ir/questions/tag/132/مستر_کندل",
+        "url": "https://www.trexacademy.ir/questions/tag/132/%D9%85%D8%B3%D8%AA%D8%B1_%DA%A9%D9%86%D8%AF%D9%84",
         "site_ids": [
           177,
           192
         ]
       },
       {
-        "url": "https://www.trexacademy.ir/questions/tag/408/تایم_فریم",
+        "url": "https://www.trexacademy.ir/questions/tag/408/%D8%AA%D8%A7%DB%8C%D9%85_%D9%81%D8%B1%DB%8C%D9%85",
         "site_ids": [
           760,
           797,
@@ -1447,24 +1480,24 @@
     "workbook_candle_images_visually_reviewed": [
       {
         "part": "xl/media/image4.png",
-        "sheet": "کندل",
+        "sheet": "Candles",
         "anchor_cell": "C2",
         "anchor_order": 1
       },
       {
         "part": "xl/media/image2.png",
-        "sheet": "کندل",
+        "sheet": "Candles",
         "anchor_cell": "C2",
         "anchor_order": 2
       },
       {
         "part": "xl/media/image5.png",
-        "sheet": "کندل",
+        "sheet": "Candles",
         "anchor_cell": "C7",
         "anchor_order": 3
       }
     ],
-    "image_assessment_fa": "پوسترهای هندسهٔ الگوها هستند؛ نسبت نوسان و شرط تأیید عددی ندارند و به‌تنهایی سیگنال نیستند.",
+    "image_assessment": "Workbook diagrams describe geometry without establishing an ATR ratio or a confirmation signal.",
     "youtube_media_reviewed": false,
     "full_site_review_complete": false
   }

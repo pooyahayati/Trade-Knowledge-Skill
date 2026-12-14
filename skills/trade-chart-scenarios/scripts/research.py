@@ -129,7 +129,7 @@ def run(payload):
     try:
         with localcontext() as ctx:
             ctx.prec = 50
-            A.obj(payload, ['schema_version', 'as_of', 'series', 'instrument', 'setup'], [], 'research')
+            A.obj(payload, ['schema_version', 'as_of', 'series', 'instrument', 'setup'], ['timing_policy'], 'research')
             if type(payload['schema_version']) is not int or payload['schema_version'] != 1:
                 A.fail('unsupported_schema_version', 'schema_version', 'unsupported')
             as_of = A.instant(payload['as_of'], 'as_of')
@@ -138,12 +138,17 @@ def run(payload):
                 A.fail('not_enough_available_bars', 'series', 'insufficient_data')
             if series['timeframe'] not in ['H1', 'H4']:
                 A.fail('research_timeframe_not_supported', 'series.timeframe', 'unsupported')
+            policy = payload.get('timing_policy', 'strict_next_open')
+            if policy not in ('strict_next_open','first_open_after_receipt'):
+                A.fail('unsupported_timing_policy','timing_policy','unsupported')
+            deferred = policy == 'first_open_after_receipt'
             profile = M.validate(payload['instrument'], series, bars[0]['open_time'], bars[-1]['close_time'])
             n, multiple, holding = config(payload['setup'])
             if profile['spot'] and 'short' in payload['setup']['directions']:
                 A.fail('spot_short_requires_separate_borrow_model', 'setup.directions', 'unsupported')
             rows = A.calculate(bars, period)
             trades, rejected = [], Counter()
+            receipt_observations = []
             busy_until = -1
             for i in range(max(n, period+1), len(bars)-3):
                 if i <= busy_until:
@@ -151,7 +156,9 @@ def run(payload):
                 window = bars[i-n:i]
                 # A later published prior candle cannot become pre-existing context.
                 known = max(A.instant(rows[i-1]['available_at'], 'atr.available'), *(b['available_at'] for b in window))
-                if known > bars[i]['open_time']:
+                # The optional retrospective comparison may use context received
+                # during b0 only. It never attributes that context to the open.
+                if known > (bars[i]['close_time'] if deferred else bars[i]['open_time']):
                     rejected['late_level_or_atr'] += 1
                     continue
                 if any(bars[j]['close_time'] != bars[j+1]['open_time'] for j in range(i-1, i+3)):
@@ -170,7 +177,18 @@ def run(payload):
                                            as_of, series['timeframe'])
                     if evaluated['status'] != 'confirmed_under_selected_profile':
                         continue
-                    if A.instant(evaluated['available_at'], 'signal.available_at') > bars[i+3]['open_time']:
+                    received = A.instant(evaluated['available_at'], 'signal.available_at')
+                    entry_index = i+3
+                    if deferred:
+                        while entry_index < len(bars) and bars[entry_index]['open_time'] <= received:
+                            entry_index += 1
+                        if entry_index == len(bars):
+                            rejected['no_later_eligible_open'] += 1
+                            continue
+                        if any(bars[z-1]['close_time'] != bars[z]['open_time'] for z in range(i+4,entry_index+1)):
+                            rejected['gap_during_receipt_wait'] += 1
+                            continue
+                    elif received > bars[entry_index]['open_time']:
                         rejected['confirmation_unavailable_at_entry'] += 1
                         continue
                     stop = bars[i]['low'] if long else bars[i]['high']
@@ -180,19 +198,38 @@ def run(payload):
                         rejected['nonpositive_frozen_target'] += 1
                         continue
                     # A fixed research barrier, not a discovered structural target.
-                    trade = simulate(bars, i+3, stop, target, long, holding, profile)
+                    if deferred:
+                        waiting = bars[i+3:entry_index]
+                        observed = all(b['available_at'] <= bars[entry_index]['open_time'] for b in waiting)
+                        receipt_observations.append(dict(candidate_bar_id=bars[i]['id'],direction=direction,
+                            context_available_at=A.stamp(known),confirmation_available_at=A.stamp(received),
+                            first_later_open=A.stamp(bars[entry_index]['open_time']),chart_open=A.dec(bars[entry_index]['open']),
+                            waiting_prefix_available=observed, synthetic_fill=False, execution_quote_verified=False))
+                        if not observed:
+                            rejected['unobserved_waiting_interval'] += 1
+                            continue
+                        if any(barriers(b, stop, target, long) for b in waiting):
+                            rejected['barrier_reached_while_waiting'] += 1
+                            continue
+                    trade = simulate(bars, entry_index, stop, target, long, holding, profile)
                     if trade['status'] == 'skipped':
                         rejected[trade['reason']] += 1
                         continue
                     trade.update(candidate_bar_id=bars[i]['id'], confirmed_at=evaluated['confirmed_at'],
                         signal_available_at=evaluated['available_at'], channel_edge=A.dec(edge),
                         target_kind='engineering_R_multiple_not_structural_level',
-                        utc_entry_block=f'{(bars[i+3]["open_time"].hour//6)*6:02d}-{(bars[i+3]["open_time"].hour//6+1)*6:02d}',
+                        utc_entry_block=f'{(bars[entry_index]["open_time"].hour//6)*6:02d}-{(bars[entry_index]["open_time"].hour//6+1)*6:02d}',
                         prior_range_atr_ratio=A.dec((max(b['high'] for b in window)-min(b['low'] for b in window))/Decimal(rows[i]['baseline_atr'])))
+                    if deferred:
+                        trade.update(context_available_at=A.stamp(known), timing_policy=policy,
+                                     observation_only=True, prior_known_at_candidate_open=known<=bars[i]['open_time'])
                     trades.append(trade)
                     busy_until = trade.get('exit_index', len(bars))
                     break
+            if deferred:
+                result['receipt_observations'] = receipt_observations
             result.update(status='research_only', input_sha256=digest(payload), as_of=A.stamp(as_of),
+                feed_quality=A.feed_quality(series,bars), timing_policy=policy,
                 instrument=payload['instrument'], setup=payload['setup'], usable_bars=len(bars),
                 excluded_tail_bars=excluded, trades=trades, summary=stats(trades), rejected=dict(rejected),
                 limits=['engineering_channel_and_R_target_not_Trex_strategy',
@@ -276,7 +313,7 @@ def analyze_with_instrument(payload):
     result=dict(schema_version=1,mode='profiled_analysis',status='invalid_input',issues=[],order=None,
                 entry_permission=False,profitability_validated=False)
     try:
-        optional=['setup','levels','assessment','level_analysis','structure_analysis','target_hierarchy','pivot_review']
+        optional=['setup','timing_policy','levels','assessment','level_analysis','structure_analysis','target_hierarchy','pivot_review']
         A.obj(payload,['schema_version','as_of','series','instrument'],optional,'profiled_analysis')
         # Only these explicitly known research fields are separated. Unknown keys
         # still fail at the boundary; a proposed setup is never executed here.
@@ -287,8 +324,8 @@ def analyze_with_instrument(payload):
             s,_,bars,_=A.parse_series(payload['series'],A.instant(payload['as_of'],'as_of'))
             if len(bars)<2:
                 A.fail('not_enough_available_bars','series','insufficient_data')
-            profile=M.validate(payload['instrument'],s,bars[0]['open_time'],bars[-1]['close_time'])
-            analysis=A.analyze({k:v for k,v in payload.items() if k not in ['instrument','setup']})
+            profile=M.validate(payload['instrument'],s,bars[0]['open_time'],bars[-1]['close_time'],for_research=False)
+            analysis=A.analyze({k:v for k,v in payload.items() if k not in ['instrument','setup','timing_policy']})
         result.update(status='analysis_with_limits' if not analysis['issues'] else analysis['status'],
             issues=analysis['issues'],analysis=analysis,instrument=payload['instrument'],
             setup_executed=False,order_tick_known=profile['order_tick'] is not None,

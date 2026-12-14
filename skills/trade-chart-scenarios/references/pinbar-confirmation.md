@@ -1,0 +1,5 @@
+# Pin bar confirmation
+
+Use the [fixture](../assets/pinbar-example-input.json), [contract](pinbar-confirmation-contract.v1.json) and [source records](pinbar-confirmation-evidence.json). The workbook screen requires a candle range of at least 1.2 prior ATR, open and close in the same outer fifth, and a short opposing wick at most 10% of the whole range. The predominant tail must match the approach side. Distinguish 0, positive and excessive noise. A 46-pip candle has a 4.6-pip noise cap in this example. Do not divide by ATR.
+
+Only apply a rule to the family and context it actually covers. Requirements for paired candles cannot be generalized to an isolated pin bar. Establishing an exempt subtype needs independent evidence. A compression breakout before a pin bar restricts a specific third-target continuation expectation when that context is proven. It cannot be generalized to every post-spike candle. Keep wick penetration, breakout confirmation, pivot validation and permission to enter separate.

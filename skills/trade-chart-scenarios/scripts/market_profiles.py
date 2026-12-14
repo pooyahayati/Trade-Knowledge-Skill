@@ -19,7 +19,7 @@ def bounded(value, path, low, high):
     return x
 
 
-def validate(raw, series, start, end):
+def validate(raw, series, start, end, *, for_research=True):
     """Validate identity and coverage, never infer missing costs or contract type."""
     p = A.obj(raw, ['schema_version', 'profile_id', 'symbol', 'market', 'venue',
         'feed_id', 'price_basis', 'contract_type', 'base_currency', 'quote_currency',
@@ -39,6 +39,8 @@ def validate(raw, series, start, end):
     allowed = {'forex': ['forex_otc_linear'], 'crypto': ['crypto_spot', 'crypto_perpetual_linear']}
     if p['contract_type'] not in allowed.get(p['market'], []):
         A.fail('contract_market_mismatch_or_unsupported', 'instrument.contract_type', 'unsupported')
+    if for_research and p['price_basis'] not in ('bid','ask','mid','last'):
+        A.fail('non_executable_reference_price_basis','instrument.price_basis','unsupported')
     data_tick = A.number(p['data_tick_size'], 'instrument.data_tick_size')
     # Unknown historical order grid is honest input, not a fabricated precision.
     # This profile never creates or rounds orders; any future order path must
@@ -92,6 +94,8 @@ def validate(raw, series, start, end):
 
 def execution_price(chart_price, buy, profile):
     """Synthetic market fill with an explicit constant spread and adverse slippage."""
+    if profile['price_basis'] not in ('bid','ask','mid','last'):
+        A.fail('non_executable_reference_price_basis','instrument.price_basis','unsupported')
     half = profile['spread'] / 2
     mid = chart_price + {'bid': half, 'ask': -half, 'mid': Decimal(0), 'last': Decimal(0)}[profile['price_basis']]
     fill = mid + (half + profile['slippage']) * (1 if buy else -1)

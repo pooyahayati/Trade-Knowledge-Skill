@@ -23,7 +23,7 @@
   "clauses": [
     {
       "id": "DATA-01",
-      "title_fa": "داده و واحد",
+      "title": "Data and units",
       "source_refs": [
         "REF-ATR",
         "USER-PLATFORMS-20261025"
@@ -71,7 +71,7 @@
     },
     {
       "id": "DATA-02",
-      "title_fa": "زمان دسترسی و شکاف داده",
+      "title": "Availability and missing intervals",
       "source_refs": [
         "REF-REPAINT"
       ],
@@ -94,7 +94,7 @@
     },
     {
       "id": "VOL-C01",
-      "title_fa": "نمایهٔ مرجع نوسان",
+      "title": "Reference volatility profile",
       "source_refs": [
         "REF-ATR",
         "REF-RMA",
@@ -128,7 +128,7 @@
     },
     {
       "id": "VOL-C02",
-      "title_fa": "مبنای سنجش کندل",
+      "title": "Prior candle baseline",
       "source_refs": [
         "TREX-19",
         "TREX-305",
@@ -146,7 +146,7 @@
     },
     {
       "id": "VOL-C03",
-      "title_fa": "نمایه‌های متفاوت و توان حرکتی",
+      "title": "Alternate profiles and movement potential",
       "source_refs": [
         "TREX-305",
         "TREX-84",
@@ -168,7 +168,7 @@
     },
     {
       "id": "CND-C01",
-      "title_fa": "هندسه و ردهٔ طول",
+      "title": "Candle geometry and range class",
       "source_refs": [
         "X-CANDLE-B2",
         "X-CANDLE-B4",
@@ -224,7 +224,7 @@
     },
     {
       "id": "CND-C02",
-      "title_fa": "تفکیک مرجع هندسی و مرجع ساختاری",
+      "title": "Geometric versus structural reference",
       "source_refs": [
         "X-CANDLE-B4",
         "TREX-203",
@@ -243,7 +243,7 @@
     },
     {
       "id": "TF-C01",
-      "title_fa": "بازه‌ها و سه محیط مقصد",
+      "title": "Timeframes and three platforms",
       "source_refs": [
         "X-TIME-B3",
         "X-TIME-B7",
@@ -285,7 +285,7 @@
     },
     {
       "id": "PIV-C01",
-      "title_fa": "پوشش مرجع و پیوت عادی",
+      "title": "Ordinary pivot and reference candle cover",
       "source_refs": [
         "X-PIVOT-B4",
         "X-PIVOT-B7",
@@ -324,7 +324,7 @@
     },
     {
       "id": "LVL-C01",
-      "title_fa": "ناحیهٔ سطح و هویت آن",
+      "title": "Level identity and zone boundaries",
       "source_refs": [
         "X-PIVOT-B5",
         "X-LEVEL-B3",
@@ -369,7 +369,7 @@
     },
     {
       "id": "BRK-C01",
-      "title_fa": "نامزد شکست نوع اول",
+      "title": "Type 1 breakout candidate",
       "source_refs": [
         "X-BREAK-B2",
         "X-BREAK-B3",
@@ -403,7 +403,7 @@
     },
     {
       "id": "BRK-C02",
-      "title_fa": "تثبیت و تأیید",
+      "title": "Stabilization and confirmation",
       "source_refs": [
         "X-BREAK-B4",
         "X-BREAK-B5",
@@ -431,7 +431,7 @@
     },
     {
       "id": "BRK-C03",
-      "title_fa": "نفوذ و گره",
+      "title": "Penetration and price nodes",
       "source_refs": [
         "TREX-928",
         "S2-TREX-881",
@@ -457,7 +457,7 @@
     },
     {
       "id": "INV-C01",
-      "title_fa": "ابطال و پایان انتظار",
+      "title": "Invalidation and expiry",
       "source_refs": [
         "S2-TREX-977",
         "S2-TREX-995",
@@ -482,7 +482,7 @@
     },
     {
       "id": "SCN-C01",
-      "title_fa": "خروجی تحلیل و سناریو",
+      "title": "Analysis and conditional scenarios",
       "source_refs": [
         "X-TRIGGER-B7",
         "S2-TREX-980",

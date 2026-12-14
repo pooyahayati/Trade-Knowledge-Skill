@@ -22,7 +22,7 @@ def digest(value):
 def fields(value,required,optional=''):
     if not isinstance(value,dict) or not set(required.split())<=set(value) or set(value)-set((required+' '+optional).split()):raise ValueError('unexpected_fields')
 def engines():
-    files=[HERE/name for name in ['analyze.py','pivots.py','structure.py','observation_journal.py','analysis_watch.py']]
+    files=[HERE/name for name in ['analyze.py','decision.py','pivots.py','structure.py','observation_journal.py','analysis_watch.py']]
     files+=sorted((SKILL/'references').glob('*contract*.json'))
     return {p.relative_to(SKILL).as_posix():J.sha(p) for p in files}
 def series_map(payload):
@@ -35,26 +35,17 @@ def series_map(payload):
     return result
 def metadata(s):return {k:v for k,v in s.items() if k!='bars'}
 def eligible(payload,result):
-    a=result.get('assessment',{});ctx=result.get('structural_context',{});h=result.get('target_hierarchy',{})
-    checks=dict(valid_data=not result.get('issues') and result.get('status') not in ['invalid_input','insufficient_data','unsupported'],
-        source_linked_review=payload.get('pivot_review',{}).get('profile')=='source_linked_pivots_v1',
-        strict_confirmation=a.get('status')=='confirmed_under_selected_profile',
-        historical_context=a.get('historical_context_gate',{}).get('prospective_eligible') is True,
-        level_target=a.get('level_and_target_gate')=='consistent_with_supplied_context',
-        structure=ctx.get('scenario_ready') is True,
-        structural_target=h.get('structural_target_contract_consistent') is True,
-        direct_path=h.get('direct_path_clear') is True,
-        unconsumed_target=a.get('target_touched') is False,
-        unterminated=a.get('scenario_status') not in ['invalidated','reassess','retrospective_only'])
-    return all(checks.values()),[k for k,v in checks.items() if not v]
+    decision = result.get('decision') or A.DECISIONS.decision(payload,result)
+    return decision['ready'], decision['unmet_gates']
 def snapshot(payload,result,at):
     a=result.get('assessment',{});ctx=result.get('structural_context',{});h=result.get('target_hierarchy',{})
     ready,missing=eligible(payload,result)
     return dict(knowledge_at=J.stamp(at),analysis_sha256=digest(result),analysis_status=result['status'],issues=result.get('issues',[]),
+        decision=result.get('decision') or A.DECISIONS.decision(payload,result),
         ready=ready,unmet_gates=missing,assessment_status=a.get('status'),scenario_status=a.get('scenario_status'),
-        confirmed_at=a.get('confirmed_at'),confirmation_available_at=a.get('available_at'),
+        confirmed_at=a.get('confirmed_at'),confirmation_available_at=a.get('available_at') if a.get('confirmed_at') else None,
         invalidated_at=a.get('invalidated_at'),invalidation_available_at=a.get('invalidation_available_at'),
-        target_touch=a.get('target_touch'),structure_status=ctx.get('status'),structure_direction=ctx.get('direction'),
+        target_touch=a.get('target_touch'),target_reach=a.get('target_reach') or a.get('target_touch'),structure_status=ctx.get('status'),structure_direction=ctx.get('direction'),
         structure_roles=ctx.get('roles',{}),target_status=h.get('status'),
         structural_target=h.get('structural_target'),nearest_obstacle=h.get('nearest_obstacle'),
         historical_context_gate=a.get('historical_context_gate'),conditional_scenarios=result.get('conditional_scenarios',[]),
@@ -95,7 +86,9 @@ def freeze(payload,horizon,mode='historical_replay',_clock=None):
     if not candidate_present:exclusions.append('explicit_closed_candidate_missing_at_record')
     if initial['ready']:exclusions.append('already_ready_at_record_not_a_new_activation')
     if initial['invalidated_at']:exclusions.append('already_invalidated_at_record')
-    if initial['target_touch']:exclusions.append('target_already_consumed_at_record')
+    if initial['target_reach']:exclusions.append('target_already_consumed_at_record')
+    if initial['decision']['state'] in ('rejected','unsupported','insufficient_evidence','retrospective_only'):
+        exclusions.append(initial['decision']['primary_reason'])
     return dict(schema_version=1,profile=PROFILE,mode=mode,recorded_at=J.stamp(clock),
         input=copy.deepcopy(payload),input_sha256=digest(payload),initial_analysis=result,initial_snapshot=initial,
         engine_sha256=engines(),horizon_bars=horizon,window_open=J.stamp(start),window_close=J.stamp(end),
@@ -174,7 +167,10 @@ def evaluate(d,value):
     times=sorted({J.instant(b['available_at']) for values in updates.values() for b in values if J.instant(b['available_at'])>at0})
     snaps=[];events=[];active=None;state='not_eligible_at_record' if d['excludes_new_activation'] else 'waiting';terminal=bool(d['excludes_new_activation']);seen_events=set()
     if d['initial_snapshot']['invalidated_at']:seen_events.add(('invalidation',d['initial_snapshot']['invalidated_at']))
-    if d['initial_snapshot']['target_touch']:seen_events.add(('target_touch',d['initial_snapshot']['target_touch']['bar_id']))
+    if d['initial_snapshot']['target_reach']:
+        event = d['initial_snapshot']['target_reach']
+        seen_events.add(('target_gap' if event.get('kind')=='gap_beyond_zone' else 'target_touch',event['bar_id']))
+    suspended = False
     for at in times:
         p=payload_at(d,updates,at);r=A.analyze(p);snap=snapshot(p,r,at);snaps.append(snap)
         if r['status']=='invalid_input':raise ValueError('invalid_future_analysis')
@@ -182,14 +178,16 @@ def evaluate(d,value):
             active=dict(confirmation_occurred_at=snap['confirmed_at'],usable_at=J.stamp(at))
             events.append(dict(kind='engine_scenario_ready',**active,entry_permission=False));state='active'
         a=r.get('assessment',{})
-        ordered=[('invalidation','invalidated_at'),('target_touch','target_touch')]
-        touch=a.get('target_touch');invalidated=a.get('invalidated_at')
+        touch=snap['target_reach']
+        invalidated=a.get('invalidated_at')
+        price_kind = 'target_gap' if touch and touch.get('kind')=='gap_beyond_zone' else 'target_touch'
+        ordered=[('invalidation','invalidated_at'),(price_kind,'target_reach')]
         # A target range ending before (or at) the invalidating CLOSE precedes
         # that invalidation, even when both bars arrive in one receipt group.
         # This says nothing about a hypothetical intrabar stop order/fill.
         if touch and invalidated and J.instant(touch['bar_close_at'])<=J.instant(invalidated):ordered.reverse()
         for kind,key in ordered:
-            val=a.get(key)
+            val=touch if key=='target_reach' else a.get(key)
             if not val:continue
             identity=(kind,val if isinstance(val,str) else val['bar_id'])
             if identity in seen_events:continue
@@ -204,17 +202,41 @@ def evaluate(d,value):
                 event.update(occurred_at=val,available_at=a.get('invalidation_available_at'))
                 state='invalidated';terminal=True
             else:
-                event.update(touch=val,after_usable_activation=bool(active and J.instant(val['bar_open_at'])>=J.instant(active['usable_at'])))
-                if state!='invalidated':state='target_observed_after_activation' if event['after_usable_activation'] else 'target_consumed_without_usable_activation'
+                event['after_usable_activation'] = bool(active and not suspended and J.instant(val['bar_open_at'])>=J.instant(active['usable_at']))
+                if kind=='target_gap':
+                    event['gap'] = val
+                    state='target_gap_after_activation' if event['after_usable_activation'] else 'target_gap_without_usable_activation'
+                else:
+                    event['touch'] = val
+                    state='target_observed_after_activation' if event['after_usable_activation'] else 'target_consumed_without_usable_activation'
                 terminal=True
             events.append(event)
-        if active and not terminal and not snap['ready']:
-            state='context_no_longer_ready';events.append(dict(kind='context_no_longer_ready',observed_at=J.stamp(at),unmet_gates=snap['unmet_gates']));terminal=True
+        if not terminal and snap['decision']['state'] in ('rejected','unsupported','retrospective_only'):
+            state = snap['decision']['state']
+            events.append(dict(kind=state,reason=snap['decision']['primary_reason'],observed_at=J.stamp(at)))
+            terminal=True
+        if active and not terminal:
+            transient = snap['structure_status'] in ('stale_data','missing_trigger_data','missing_timeframes')
+            if not snap['ready'] and transient and not snap['issues']:
+                if not suspended:
+                    events.append(dict(kind='data_delayed',observed_at=J.stamp(at)))
+                suspended=True
+                state='insufficient_evidence'
+            elif snap['ready'] and suspended:
+                events.append(dict(kind='data_restored',observed_at=J.stamp(at)))
+                suspended=False
+                state='active'
+            elif not snap['ready']:
+                state='context_no_longer_ready'
+                events.append(dict(kind=state,observed_at=J.stamp(at),unmet_gates=snap['unmet_gates']))
+                terminal=True
     if missing:state='incomplete_future_window'
     elif state=='waiting':state='data_unusable' if any(s['issues'] for s in snaps) else 'expired_without_engine_activation'
     elif state=='active':state='active_at_horizon'
     return dict(schema_version=1,profile=PROFILE,mode=d['mode'],decision_sha256=digest(d),state=state,
         activation=active,snapshots=snaps,events=events,missing_entry_opens=missing,
+        initial_exclusions=d['excludes_new_activation'],
+        last_decision=(snaps or [d['initial_snapshot']])[-1]['decision'],
         evaluation_clock_basis='declared_historical_availability' if d['mode']=='historical_replay' else 'observed_receipt_groups',
         source_authenticity_verified=False,external_timestamp_authority=False,**LIMITS)
 def verify(directory):

@@ -1,242 +1,326 @@
 {
-  "skill_version": "0.11.0",
-  "snapshot_date": "2026-10-26",
+  "skill_version": "0.18.0",
+  "variant": "portable",
+  "snapshot_date": "2026-12-14",
+  "language": "English",
+  "scope": "Operational guides, rules and evidence summaries in English. Historical version fields inside records describe earlier experiments.",
   "source_priority_is_not_truth": true,
-  "contract_flags_describe_the_frozen_definition_stage": true,
-  "snapshots": [
-    {
-      "file": "rule-contract.v1.json",
-      "sha256": "704b8165dd103ccbede2e25f1eddd189456ebf989c9605b54977b3c48587d1b6",
-      "source": "knowledge/rule-contract.v1.json"
-    },
-    {
-      "file": "foundation-evidence.json",
-      "sha256": "f1e532ba998004feab0d108b4c7c9cdfcec78104ff04b1874156fc30e1e8d645",
-      "source": "knowledge/foundation-evidence.json",
-      "original_recorded_sha256": "98adcf003540889ee83b6cd223108e69f47d14174badb94166ea6b8f620f57b4",
-      "private_source_sha256_at_publication": "98adcf003540889ee83b6cd223108e69f47d14174badb94166ea6b8f620f57b4",
-      "sha256_scope": "current_public_copy",
-      "historical_record_matches_private_source_at_publication": true
-    },
-    {
-      "file": "contract-evidence.json",
-      "sha256": "6c363926c3b8fae5332da6ed2014bdc8b9d65ddb60a331f313f15ee6eac8acbd",
-      "source": "knowledge/contract-evidence.json",
-      "original_recorded_sha256": "492231be5a2ad17ff1fbf8a36ef99e153969216d33816a07eda6f244e26c07ac",
-      "private_source_sha256_at_publication": "492231be5a2ad17ff1fbf8a36ef99e153969216d33816a07eda6f244e26c07ac",
-      "sha256_scope": "current_public_copy",
-      "historical_record_matches_private_source_at_publication": true
-    },
-    {
-      "file": "contract-cases.json",
-      "sha256": "9e7dc1a790ab8d4790538d1db69b7d157d03c02d930f62b6cbdecbe8bf79f0e3",
-      "source": "knowledge/contract-cases.json"
-    },
-    {
-      "file": "levels-targets-contract.v1.json",
-      "sha256": "d0edfe31fa76f30ff5689f08c57402cf8cb24a0c8db9c126d33b1d190f699e48",
-      "source": "knowledge/levels-targets-contract.v1.json"
-    },
-    {
-      "file": "levels-targets-evidence.json",
-      "sha256": "aad789f507d649bd55841ea6ae6bac685c0757e87b2d62147dd60c223c545bcb",
-      "source": "knowledge/levels-targets-evidence.json"
-    },
-    {
-      "file": "structure-mtf-contract.v1.json",
-      "sha256": "a0316d93c5464fd6ca1301e5d00cdecd3051fe2ac8355b64a79ff6f124e3fe80",
-      "source": "knowledge/structure-mtf-contract.v1.json"
-    },
-    {
-      "file": "structure-mtf-evidence.json",
-      "sha256": "3bcb312ee44d1d4f1c3cbb7f805b777034800fbc8e27f94421c0e34e6315193a",
-      "source": "knowledge/structure-mtf-evidence.json",
-      "original_recorded_sha256": "8b8a5612a69928a5c3c92cd70cd7aa385ee0ea4c483ab7482e10854d8e450ec9",
-      "private_source_sha256_at_publication": "8b8a5612a69928a5c3c92cd70cd7aa385ee0ea4c483ab7482e10854d8e450ec9",
-      "sha256_scope": "current_public_copy",
-      "historical_record_matches_private_source_at_publication": true
-    },
-    {
-      "file": "semantic-contract.v1.json",
-      "sha256": "3584de18c04a85f6aa96794c9877ca7eadeab3c174c2d925d5ae38a0e2ee75ff",
-      "source": "knowledge/semantic-contract.v1.json"
-    },
-    {
-      "file": "semantic-evidence.json",
-      "sha256": "da5d08c0c1d66ef1c410596b0a53cb0984fa5dc5f94700d0855bf6f4597d4919",
-      "source": "knowledge/semantic-evidence.json",
-      "original_recorded_sha256": "84d2b8d19fa1871729acf16e29df3a89ac257666bfa79290d49d2f332b3a34dc",
-      "private_source_sha256_at_publication": "84d2b8d19fa1871729acf16e29df3a89ac257666bfa79290d49d2f332b3a34dc",
-      "sha256_scope": "current_public_copy",
-      "historical_record_matches_private_source_at_publication": true
-    },
-    {
-      "file": "target-hierarchy-contract.v1.json",
-      "sha256": "34ff8f8f3a43b11f4a609d0f523dcb8052d3a2300451aeb2f60fce68def9dec4",
-      "source": "knowledge/target-hierarchy-contract.v1.json"
-    },
-    {
-      "file": "target-hierarchy-evidence.json",
-      "sha256": "aaa9eba5a7e3078796adb48797bad81967660f33312d8f6285c01f3489b48111",
-      "source": "knowledge/target-hierarchy-evidence.json"
-    },
-    {
-      "file": "pivot-review-contract.v1.json",
-      "sha256": "95b8d4095db2e07fa2f9f02d915f070f79985b3f965d5f9cf108f7439888e270",
-      "source": "knowledge/pivot-review-contract.v1.json"
-    },
-    {
-      "file": "pivot-review-evidence.json",
-      "sha256": "0b697ea61511cc467c029cae443accca6ae4bc2437d1dc81149b65662fc6b77b",
-      "source": "knowledge/pivot-review-evidence.json"
-    },
-    {
-      "file": "exception-shadow-contract.v1.json",
-      "sha256": "d5107605f771ef9ee99660a3127eebb5b860a6fb1731af26744599beb6a2f6d7",
-      "source": "knowledge/exception-shadow-contract.v1.json"
-    },
-    {
-      "file": "exception-shadow-evidence.json",
-      "sha256": "32d28c2dd24c1069bb87cc52d623eb5ca4e513b7a409361a0c3645ff88264487",
-      "source": "knowledge/exception-shadow-evidence.json"
-    },
-    {
-      "file": "indicator-conformance-contract.v1.json",
-      "sha256": "07d20eb6dd62f26f36278bb4831b65fb64679dc3ccf4302765ba1c00f6eefa07",
-      "source": "knowledge/indicator-conformance-contract.v1.json"
-    },
-    {
-      "file": "indicator-conformance-evidence.json",
-      "sha256": "192de7884d44eb4a4ff03211af59d8d51b93097b56cfabbac63be710e143b58e",
-      "source": "knowledge/indicator-conformance-evidence.json"
-    },
-    {
-      "file": "native-indicators-contract.v1.json",
-      "sha256": "44b0117d71385d5c9ff9a11b6ab5517b244c29c95eda315e32209ccbb6378908",
-      "source": "knowledge/native-indicators-contract.v1.json"
-    },
-    {
-      "file": "native-indicators-evidence.json",
-      "sha256": "b7f5359f704e86b48d9453061cf033599c2a1c17dd0f98679de8892eaffdc6b2",
-      "source": "knowledge/native-indicators-evidence.json"
-    },
-    {
-      "file": "exception-review-contract.v1.json",
-      "sha256": "bde16aded5f388b09c6d736a076aa07243fb77eba2d1afdc0c7fca05d4c0e3af",
-      "source": "knowledge/exception-review-contract.v1.json"
-    },
-    {
-      "file": "exception-review-evidence.json",
-      "sha256": "8b3d28ce0589cefd0459275fc8ef0aa4a139caa5cf8dce0bd1b96869e93e3f9a",
-      "source": "knowledge/exception-review-evidence.json"
-    },
-    {
-      "file": "pinbar-confirmation-contract.v1.json",
-      "sha256": "f683ef5e569b122e122de6cc2244cef97cbedcd83b8391682214b75f9111d311",
-      "source": "knowledge/pinbar-confirmation-contract.v1.json"
-    },
-    {
-      "file": "pinbar-confirmation-evidence.json",
-      "sha256": "2e6ccd0c5aacd920b7631c052d93fb949401b3becf1d8b279bac3ee8c38456fc",
-      "source": "knowledge/pinbar-confirmation-evidence.json"
-    },
-    {
-      "file": "market-research-protocol.json",
-      "sha256": "b9584ff5e86c2eb69162232aeeec668d6c6925d81764884395941521a2116987",
-      "source": "tests/market_adaptation/protocol.json"
-    },
-    {
-      "file": "market-research-evidence.json",
-      "sha256": "c9bff38224f12cc98727371b33583e402a9b2a1377c489c0631c36403d24ffbf",
-      "source": "stage14 derived evidence"
-    },
-    {
-      "file": "native-runtime-validation.json",
-      "sha256": "52502cfe603d4dd5bb31d641df93d33bfe76b8048327072cb49debf10e8fd2cf",
-      "source": "observed TradingView browser UI",
-      "original_recorded_sha256": "dbce369e3db8b855236241ceeeef4c670647ccabef23c219bcf167aa276d73e6",
-      "private_source_sha256_at_publication": "52502cfe603d4dd5bb31d641df93d33bfe76b8048327072cb49debf10e8fd2cf",
-      "sha256_scope": "current_public_copy",
-      "historical_record_matches_private_source_at_publication": false
-    }
-  ],
-  "implementation_review": "Instrument/cost profile, causal research and explicit analysis bridge; previous analyzer and native sources unchanged",
-  "helper_sha256": "6deb91bcf0a2a67bb210372c8f69aa24020a541ae3ed58ea446203a16eae2c71",
-  "helper_files_sha256": {
-    "analyze.py": "6deb91bcf0a2a67bb210372c8f69aa24020a541ae3ed58ea446203a16eae2c71",
-    "conformance.py": "e44436a19700f5fadd5cc15a55f9fba1b829476cf7e2018f727900d12d87fa16",
-    "market_profiles.py": "60d6c71f7914254e5a244e39be1b2059cd02660de1edc0a14c4953d3526a1c02",
-    "native_harness.py": "8af990798b81873f8797cf4f95bd0a7f7ce8e3175ef8f2111ed3412f23d2922b",
-    "pivots.py": "19211919ee9a9e985eed85948b8410f813b7e17f97ac11ec954e25204c74d4fd",
-    "research.py": "146c8127424b0175e6970fd70d42d7270d7cbad5584c165b363360c53b74aa4f",
-    "structure.py": "af3082885b01d4284059944f3a7276269c040d70e13d92c15f6ebd2ec75dc808"
-  },
-  "semantic_review": "knowledge/SEMANTIC_REVIEW.fa.md",
-  "semantic_benchmark": "tests/semantic_reference/cases.json",
-  "full_method_validated": false,
-  "source_images_in_package": false,
   "user_decisions": [
     "USER-PIVOT-20261025"
   ],
-  "semantic_review_scope": "same-agent source review and retained development regressions; not blind labels or profitability",
-  "target_hierarchy_review": "knowledge/TARGET_HIERARCHY_REVIEW.fa.md",
-  "target_hierarchy_cases": "tests/target_market/cases.json",
-  "structural_target_selection_implemented": true,
-  "structural_target_validated": false,
-  "pivot_review": "knowledge/PIVOT_REVIEW.fa.md",
-  "pivot_review_cases": "tests/pivot_market/cases.json",
-  "pivot_qualification_required_for_new_skill_analyses": true,
-  "exception_confirmation_exemptions_implemented": false,
-  "indicator_conformance_review": "knowledge/INDICATOR_CONFORMANCE_REVIEW.fa.md",
-  "indicator_conformance_cases": "assets/conformance/index.json",
-  "independent_arithmetic_oracle": true,
-  "independent_human_or_model_review": true,
-  "native_runtime_execution_verified": false,
-  "packaged_native_indicators": true,
-  "conformance_rows": 1468,
-  "conformance_fixtures": 35,
-  "reference_engine_version": "0.10.0",
-  "native_indicators_review": "knowledge/NATIVE_INDICATORS_REVIEW.fa.md",
-  "native_compilation_verified": false,
-  "packaged_native_indicator_form": "source_only",
-  "local_native_source_fixture_count": 51,
-  "local_native_source_row_count": 1535,
-  "native_source_files_sha256": {
-    "assets/native/common/TradeKnowledgeChart.mqh": "13497df27a021518fb2f7c71e10cf2ce87e62c77adfb7d7800f26485cf465c08",
-    "assets/native/common/TradeKnowledgeCore.mqh": "bb0ab34b7dea015150db1ac59d799312d9c60e4219ccc860aec01f7e258dd2c8",
-    "assets/native/harness/zero-seed-gap-flat.mq4": "7f4e6873fa9cdc27f05fb6e35e413d119d75c4b7affc13ee85ed50b4a19dd2d9",
-    "assets/native/harness/zero-seed-gap-flat.mq5": "7f4e6873fa9cdc27f05fb6e35e413d119d75c4b7affc13ee85ed50b4a19dd2d9",
-    "assets/native/harness/zero-seed-gap-flat.pine": "53c38bc4e4e9ac2b4d0d2a7984e2ea0452c1991b7d054b9964db2eed95ccd524",
-    "assets/native/mql4/TradeKnowledgeFoundation.mq4": "e6df7fbfcc1f8be38d0b3ce3fb56724324d46cf920a0cfb021e3ca51d8b41ed5",
-    "assets/native/mql5/TradeKnowledgeFoundation.mq5": "bf7045acacfba07255605fa91dafa832f7693c0b3bad270b72ac030fd62ed0b5",
-    "assets/native/pine/TradeKnowledgeFoundation.pine": "8e7e9e9317bf7a5edc71228bdb1710f11219b59131d00ad0f3575dfba8f928fd"
-  },
-  "third_party_test_runtime_shipped": false,
-  "exception_review": "knowledge/EXCEPTION_REVIEW.fa.md",
-  "exception_review_cases": "tests/exception_review/cases.json",
-  "pinbar_confirmation_review": "knowledge/PINBAR_CONFIRMATION_REVIEW.fa.md",
-  "pinbar_confirmation_cases": "tests/pinbar_confirmation/cases.json",
-  "single_pinbar_confirmation_rule_implemented": false,
-  "audio_transcriptions_reviewed": 3,
-  "audio_transcriptions_independently_verified": false,
-  "independent_review_scope": "API/cost/replay review plus raw-input skill behavior evaluation; not independent teacher annotations or financial validation",
-  "market_research_review": "knowledge/COMPLETION_AUDIT.fa.md",
-  "market_research_cases": "tests/market_adaptation/provenance.json",
-  "market_research_protocol_sha256": "b9584ff5e86c2eb69162232aeeec668d6c6925d81764884395941521a2116987",
-  "market_research_prices_real": true,
-  "market_research_costs_real": false,
-  "native_aggregate_flags_mean": "all three targets verified; partial Pine evidence recorded separately",
+  "pivot_policy": "Trex reference and cover first. MACD and Fibonacci auxiliary. Preserve unresolved variants.",
+  "source_images_in_package": false,
+  "original_user_documents_included": false,
+  "full_method_validated": false,
+  "profitability_validated": false,
+  "entry_permission": false,
+  "native_runtime_evidence_file": "native-runtime-validation.json",
+  "native_runtime_evidence_sha256": "52502cfe603d4dd5bb31d641df93d33bfe76b8048327072cb49debf10e8fd2cf",
   "native_verified_targets": [
     "pine_v6"
   ],
-  "native_runtime_evidence_file": "native-runtime-validation.json",
-  "native_runtime_evidence_sha256": "dbce369e3db8b855236241ceeeef4c670647ccabef23c219bcf167aa276d73e6",
-  "native_pine_scope": "foundation on BTC H1/H4 and FXCM EURUSD H1/H4; four fixed-input self-checks, 369 rows, 5535 comparisons; no native_export",
-  "latest_audio_review_scope": "2017 lesson 2, selective windows and three frames; repetitive machine transcript, not a verified whole lesson",
-  "profitability_validated": false,
-  "forward_observations": 0,
-  "distribution_variant": "public",
-  "public_conformance_fixtures": 29,
-  "historical_validation_counts_are_not_public_test_counts": true,
-  "private_source_provenance_sha256": "682be3339267fdd0c91946bb60f56d009152bd09f5c5a103656ba1f7f690faf4"
+  "native_evidence_version": "0.12.0",
+  "mt4_native_verified": false,
+  "mt5_native_verified": false,
+  "price_archive_scope": "See the data ledger for portable Binance examples. Other private development data is outside that ledger.",
+  "snapshots": [
+    {
+      "file": "analysis-watch-contract.v1.json",
+      "sha256": "01ce02b0ccbe03e3cd9b120c26d150408817d8b77ce3514d780d5b1f5db5314a"
+    },
+    {
+      "file": "contract-cases.json",
+      "sha256": "4d2587f56fec8621d2cc2c3483e791dd40241d4c9cff6f27d269bdfbeb8229f6"
+    },
+    {
+      "file": "contract-evidence.json",
+      "sha256": "0411bcf45dbb843f5fe6f387df2db288d353622f1b0f15fddcd47d239ac54cef"
+    },
+    {
+      "file": "DATA-PROVENANCE.json",
+      "sha256": "4d3bfc781d65fbf85307fb0ace807bdf42375103bf415939a639926a72da0b97"
+    },
+    {
+      "file": "exception-review-contract.v1.json",
+      "sha256": "bde16aded5f388b09c6d736a076aa07243fb77eba2d1afdc0c7fca05d4c0e3af"
+    },
+    {
+      "file": "exception-review-evidence.json",
+      "sha256": "368a3cca330fa46affbf97afcf71d0412ec2ebf48d2d247a9cf367fc5b8e7954"
+    },
+    {
+      "file": "exception-shadow-contract.v1.json",
+      "sha256": "d5107605f771ef9ee99660a3127eebb5b860a6fb1731af26744599beb6a2f6d7"
+    },
+    {
+      "file": "exception-shadow-evidence.json",
+      "sha256": "c41da0bec59fa5f1425d13220f6c7bff165b7c6563d565ffba5e4e8a4f3f0832"
+    },
+    {
+      "file": "forward-observation-evidence.json",
+      "sha256": "177c9de1c9c8d91b038ba15c4b27f8139ed9ea1a405464f3a96edb3045d7b971"
+    },
+    {
+      "file": "forward-observation-template.json",
+      "sha256": "6a86c640a940937b6ae9310098c925bc6057e5d1d2066c3c78abd9e6ccc2b957"
+    },
+    {
+      "file": "foundation-evidence.json",
+      "sha256": "948a901a7364113368bcbba5e314c698a7354db836a5c8f4c11c46cf632ff54a"
+    },
+    {
+      "file": "indicator-conformance-contract.v1.json",
+      "sha256": "07d20eb6dd62f26f36278bb4831b65fb64679dc3ccf4302765ba1c00f6eefa07"
+    },
+    {
+      "file": "indicator-conformance-evidence.json",
+      "sha256": "192de7884d44eb4a4ff03211af59d8d51b93097b56cfabbac63be710e143b58e"
+    },
+    {
+      "file": "levels-targets-contract.v1.json",
+      "sha256": "d0edfe31fa76f30ff5689f08c57402cf8cb24a0c8db9c126d33b1d190f699e48"
+    },
+    {
+      "file": "levels-targets-evidence.json",
+      "sha256": "43f1ece77a9d7c6a88a639635dee1a3dda4b2c78d86f654791b7367ad8e82903"
+    },
+    {
+      "file": "market-research-evidence.json",
+      "sha256": "c9bff38224f12cc98727371b33583e402a9b2a1377c489c0631c36403d24ffbf"
+    },
+    {
+      "file": "market-research-protocol.json",
+      "sha256": "b9584ff5e86c2eb69162232aeeec668d6c6925d81764884395941521a2116987"
+    },
+    {
+      "file": "media-review-contract.v1.json",
+      "sha256": "45ffb881379d4f2781d2e0d570e12d1111514d7515aa412f56ef58e8f90408ff"
+    },
+    {
+      "file": "media-review-evidence.json",
+      "sha256": "c9b16b1b8ab1b30a295dd679e7c27315f740b7ec0c831c589db64c5807b7433a"
+    },
+    {
+      "file": "native-indicators-contract.v1.json",
+      "sha256": "44b0117d71385d5c9ff9a11b6ab5517b244c29c95eda315e32209ccbb6378908"
+    },
+    {
+      "file": "native-indicators-evidence.json",
+      "sha256": "b7f5359f704e86b48d9453061cf033599c2a1c17dd0f98679de8892eaffdc6b2"
+    },
+    {
+      "file": "native-runtime-validation.json",
+      "sha256": "52502cfe603d4dd5bb31d641df93d33bfe76b8048327072cb49debf10e8fd2cf"
+    },
+    {
+      "file": "pinbar-confirmation-contract.v1.json",
+      "sha256": "f683ef5e569b122e122de6cc2244cef97cbedcd83b8391682214b75f9111d311"
+    },
+    {
+      "file": "pinbar-confirmation-evidence.json",
+      "sha256": "512d8fdda74377a3f06f89d64a7e3f43ac35c6d92a46dfbe87fa8829619416a7"
+    },
+    {
+      "file": "pivot-review-contract.v1.json",
+      "sha256": "95b8d4095db2e07fa2f9f02d915f070f79985b3f965d5f9cf108f7439888e270"
+    },
+    {
+      "file": "pivot-review-evidence.json",
+      "sha256": "0beb215c63e579e63e9eb9518cb33e2f1f17db487e4931e4a29deadd3d0398fd"
+    },
+    {
+      "file": "rule-contract.v1.json",
+      "sha256": "6c358bbe53331b4a4bfbbcc47bb60d7148bc1eba124eccd226e5f5d23c6f5efd"
+    },
+    {
+      "file": "rule-uncertainty.v1.json",
+      "sha256": "b48d026267648873cca15d99ae7131c68d98e4257ed9410d0dc90206546ff4a9"
+    },
+    {
+      "file": "semantic-contract.v1.json",
+      "sha256": "3584de18c04a85f6aa96794c9877ca7eadeab3c174c2d925d5ae38a0e2ee75ff"
+    },
+    {
+      "file": "semantic-evidence.json",
+      "sha256": "4df1dec8c410389a6640e589e1ae74cf0948aa1c06e164c3aa75a2919423d38d"
+    },
+    {
+      "file": "source-resolution-evidence.json",
+      "sha256": "c11e7b948aeae56a2c4909e719dd98cc19705b0fa4f736b12493fbe88ff043f2"
+    },
+    {
+      "file": "structure-mtf-contract.v1.json",
+      "sha256": "a0316d93c5464fd6ca1301e5d00cdecd3051fe2ac8355b64a79ff6f124e3fe80"
+    },
+    {
+      "file": "structure-mtf-evidence.json",
+      "sha256": "7f0c81383547f89c86ebd2252182821ef4cc3530a1d01116b560855c7ac384ab"
+    },
+    {
+      "file": "target-hierarchy-contract.v1.json",
+      "sha256": "34ff8f8f3a43b11f4a609d0f523dcb8052d3a2300451aeb2f60fce68def9dec4"
+    },
+    {
+      "file": "target-hierarchy-evidence.json",
+      "sha256": "4232d53e6bc9fb420021702d2ccff86c6468a91d45fa54d0e9a361878752aa50"
+    }
+  ],
+  "helper_files_sha256": {
+    "analysis_watch.py": "b508b0125485678bcffea019b980350d98ce37dab4018191630e29a9da0a11d2",
+    "analyze.py": "779eec03ae4492c3d362bc05eb89204438440cbd159d672637325bd92f834bfb",
+    "compare_feeds.py": "eb6f2db4f63cca557e048149287a30c758fb74b998ff3e6d46a63354a00447d4",
+    "conformance.py": "e44436a19700f5fadd5cc15a55f9fba1b829476cf7e2018f727900d12d87fa16",
+    "decision.py": "d4548fea601488d4fe374c8920121883d153f6c718dc5118fed35f8d0ec2da0f",
+    "market_profiles.py": "ab396da31fc22f199c28c796ddf9c34602f90903819fe61d1dafc98a9f4bed65",
+    "native_harness.py": "8af990798b81873f8797cf4f95bd0a7f7ce8e3175ef8f2111ed3412f23d2922b",
+    "observation_journal.py": "5570c623756d1bb102d5bd99a05d6b0cf5b466845a9aa1ea9717e7ebf493c553",
+    "pivots.py": "ec27dd38d2870aa5edd547886e2b401b935d806766185ed905532c9a9923fcea",
+    "references.py": "c8dc64011f75c90b054919c10b9f54c2597cf095ec707ed620070bf2bce24ddd",
+    "research.py": "7bff8fa20cd7aa1440cbf56a757e88fcc0376c084c8cce8b47a11e6f07cc68ba",
+    "scenario_journal.py": "1e0b9ea3d397df9e5fa751587d84b2391e67f973a445e497e1d1c4b296f31837",
+    "structure.py": "af3082885b01d4284059944f3a7276269c040d70e13d92c15f6ebd2ec75dc808"
+  },
+  "native_source_files_sha256": {
+    "assets/native/common/TradeKnowledgeChart.mqh": "4339c90a22deb7c5ccc9449e235aabc073c00c119997141b4cb360782e9f90d4",
+    "assets/native/common/TradeKnowledgeCore.mqh": "22e8e84dee3961c86efc38b82d5bfc6d45b148ebf4c31d85617ac07f7befb219",
+    "assets/native/harness/zero-seed-gap-flat.mq4": "29117083a0de607a0631d69a2f505126334943f0c168f10f7c3c84615d1d852d",
+    "assets/native/harness/zero-seed-gap-flat.mq5": "29117083a0de607a0631d69a2f505126334943f0c168f10f7c3c84615d1d852d",
+    "assets/native/harness/zero-seed-gap-flat.pine": "63f45edca0de9ea7c45700e91b98ed2dca2268ebd3f1feb2fb3102c872de4972",
+    "assets/native/mql4/TradeKnowledgeFoundation.mq4": "4b15d11cca01859bf9c6d221b3b355abb0b6accc8410ebbc552f04b19ed2b16a",
+    "assets/native/mql5/TradeKnowledgeFoundation.mq5": "0b9703758d751351f4ff4980b73ee8f1c5b838b5e61d7672019b98d0155843b2",
+    "assets/native/pine/TradeKnowledgeFoundation.pine": "1da649e84b3503c20910630d9f872ff9fa1aaf912d117607936654c064d3afe2"
+  },
+  "files_sha256": {
+    "agents/openai.yaml": "3b77e68970fe867dd848c2c3016042d30d110c9adc202f1bb61f0821a0d1274b",
+    "assets/analysis-watch-synthetic-input.json": "3921dfcf29f2e3ab8d6426e748c33fae1d1562998185c9884e7ccd965d4d1582",
+    "assets/analysis-watch-synthetic-updates.json": "ab3bc4fc70f2828879a65ed8b48331b02cb3f8eeec503b836f1ec2b6149a8321",
+    "assets/conformance/BTCUSDT-D1.json": "79b47d6c666e81d3c159a50e3794963d503a9a2f9ad13fd7c8f95cd611e7b107",
+    "assets/conformance/BTCUSDT-H1.json": "c586d26be47c122317368b2b7a349aba9db43db259b1f2fc17f7c36e51e45248",
+    "assets/conformance/BTCUSDT-H4.json": "d1744dac2cedb20d2b169199c7b50ab534760a65d7ca492d8524d3be4f5e6a6a",
+    "assets/conformance/delayed-receipt.json": "9221d7dba690a00287e45a08dd061eeea5a9df84b872100960678099e9623056",
+    "assets/conformance/doji.json": "1d6256d8bd076d8e773a8aa8181b8fd2c0a24dda21f7e3015543e14a1e2db81f",
+    "assets/conformance/ETHUSDT-D1.json": "ad99c2a5b04aa4b4cff791f807873e58c499faaf393ac2e618cdecbd9bc6743b",
+    "assets/conformance/ETHUSDT-H1.json": "6c897969cdcc6cde91113fc097025867f884e78fb69105b4e855eecfade05f35",
+    "assets/conformance/ETHUSDT-H4.json": "c598fd59adece49b41d213d06b9d6196974c50c1a9e8e801f4ea2b0e9ead7332",
+    "assets/conformance/index.json": "1de249bbcc243560931661ea16b5acb2ab27ea75f8f421e8db55b2eb67c2e4db",
+    "assets/conformance/open-tail.json": "c9e30d36f303d33fb98e5efdaea79c07f078ca640cf12cf9df5d2ab4e8508abe",
+    "assets/conformance/pin-lower.json": "f5c5ce05486ab0f52be1180165138024d9e0e2da1e1bdadfa35148d83eb0c5ff",
+    "assets/conformance/pin-opposite-too-large.json": "753425dae2e0297ea35e833848a2b329bec018c529a1ddc8b4c5131a9a911584",
+    "assets/conformance/pin-upper.json": "976a36a365f97a75c273301dfdf021faba6e71f0b11eacb0674946ef99d9490c",
+    "assets/conformance/range-12-exact.json": "33d4339baa47b7c042d47b23e0232a05c270775f4f57619b717125d8e15f4276",
+    "assets/conformance/range-12-near-above.json": "2c74ae55c7b89a22890db15db34b9a03a978694b61c2903bcd78a299cff6b69e",
+    "assets/conformance/range-12-near-below.json": "9d605b853f40aa1757753a70143d26d4ee0bc5016a14288119defc03dc7ab4f3",
+    "assets/conformance/range-12-outside-above.json": "8345f0f74f18056a39d72e1b7340be9bcb0ed1b34b0f0dd50d433c76b6d88916",
+    "assets/conformance/range-12-outside-below.json": "74fafac1cbd5f2e8caa80c507ea8ffd5bfbf85102bee45efde6a65b4e1f5f02c",
+    "assets/conformance/range-25-exact.json": "317a8ad485bbd94aaf9aaa36f6e3de5448f527183f15ba3a0a22a7878294ab18",
+    "assets/conformance/range-25-near-above.json": "4c1b70f5ae92e561100d98a91f809c4a8cb251e96b1d16d1ddf75edc1dfc875d",
+    "assets/conformance/range-25-near-below.json": "3816793c27768aef5fb844506bc1d8c358f2d672cdcdfce23afa111643291e99",
+    "assets/conformance/range-25-outside-above.json": "9e2fdd6c67b89bc64dab585a3e0890343529e5d047224a1c390c587063a4c8b9",
+    "assets/conformance/range-25-outside-below.json": "3d33156261110c8bd410818c329349d03c34b81163fb1999d3b61ff91fe5b00a",
+    "assets/conformance/range-8-exact.json": "5971816f3994d78d5ec1857ebb3505d8fd2b3ca47fe0dd31ec36a12fd5f9a793",
+    "assets/conformance/range-8-near-above.json": "143ffab6634e5207ead799d9bc310f128b1aa44f8fb4fbb20bfbea6b4e17dcaa",
+    "assets/conformance/range-8-near-below.json": "f4fe2a1741d0498398f1e1ec9e235d3a96f4d56010da40e932d7146c70f85a92",
+    "assets/conformance/range-8-outside-above.json": "eaa5c2b18f5a644b9620764839a654957efc252a219d3d808801c3f3255dfc16",
+    "assets/conformance/range-8-outside-below.json": "692665fb3ae8ca01b414d01dec5203498c4cf48a5e94d9b61eb4040db6dcfa5d",
+    "assets/conformance/unavailable-middle.json": "53029d67404aa45af72957d44fee01bfdaf1efd85c920b6aeb19929d6096e4a3",
+    "assets/conformance/zero-seed-gap-flat.json": "71e070cd94bc48248262eba05f7972d803a30da74eeacd35cd0b99b33c856605",
+    "assets/conformance-export-example.json": "fbe0391d21929f916aa4f68ef705bb4686c5353b62eb76c994942d8f4284b9d9",
+    "assets/example-input.json": "c442e1b3ae730622d190c113a72fafee145a7e03908699b9af34078e062145fd",
+    "assets/exception-example-input.json": "97bff02846e3fc38d5374d51778a71edfaadbccd80f2d7264e6ea9333eafe80d",
+    "assets/exception-shadow-example-input.json": "859ddee556dc09f223d3a6dc34e2e501386f976aba47e697c81220447d18a96a",
+    "assets/levels-example-input.json": "1ed59f4cd7abb471cc7e45d275c39c8cf1acad3847692533f76ab68bc8886cb8",
+    "assets/market-research-example.json": "8100fb2b9288bde7b866f3541d6f51f3246b809cbfc37242bb16aa221465e4b8",
+    "assets/native/common/TradeKnowledgeChart.mqh": "4339c90a22deb7c5ccc9449e235aabc073c00c119997141b4cb360782e9f90d4",
+    "assets/native/common/TradeKnowledgeCore.mqh": "22e8e84dee3961c86efc38b82d5bfc6d45b148ebf4c31d85617ac07f7befb219",
+    "assets/native/harness/zero-seed-gap-flat.mq4": "29117083a0de607a0631d69a2f505126334943f0c168f10f7c3c84615d1d852d",
+    "assets/native/harness/zero-seed-gap-flat.mq5": "29117083a0de607a0631d69a2f505126334943f0c168f10f7c3c84615d1d852d",
+    "assets/native/harness/zero-seed-gap-flat.pine": "63f45edca0de9ea7c45700e91b98ed2dca2268ebd3f1feb2fb3102c872de4972",
+    "assets/native/mql4/TradeKnowledgeFoundation.mq4": "4b15d11cca01859bf9c6d221b3b355abb0b6accc8410ebbc552f04b19ed2b16a",
+    "assets/native/mql5/TradeKnowledgeFoundation.mq5": "0b9703758d751351f4ff4980b73ee8f1c5b838b5e61d7672019b98d0155843b2",
+    "assets/native/pine/TradeKnowledgeFoundation.pine": "1da649e84b3503c20910630d9f872ff9fa1aaf912d117607936654c064d3afe2",
+    "assets/pinbar-example-input.json": "8f1d5927fd49cabbfecce8fc509a50069f9470fa9ee1457d31f1947c2d26ede7",
+    "assets/pivot-example-input.json": "016b4841f44af38feed44321b0e3e51a687e24472e27854143154e62b4c98d13",
+    "assets/scenario-study-0.17/btc-geometric-confirmation/confirmation-input.json": "b89f76dc60240e15762aa60db3503914b61296b1c14f124df54e4ab35dbd1870",
+    "assets/scenario-study-0.17/btc-geometric-confirmation/expected.json": "e73ea4d0df0b3f5f7a8cd8048b27f29ef77c792df45f67ed63f9020e200df5f6",
+    "assets/scenario-study-0.17/btc-geometric-confirmation/future-updates.json": "dc2473b5261dd5074bb859a98c1af44183e316e3083a5a0e00597d28e1ba9b59",
+    "assets/scenario-study-0.17/btc-geometric-confirmation/horizon-input.json": "93ec30f54882399d96c8de5bb4b61b75113cc751c9d81d48dc47ae0dcfc4b967",
+    "assets/scenario-study-0.17/btc-geometric-confirmation/prefix-input.json": "6b3f8d36a5e960c44b3e5812cb45a3ea6bc8df253cdbacf370630ffd35f003a1",
+    "assets/scenario-study-0.17/eth-geometric-rejection/confirmation-input.json": "73b454f88d811a57123428ddd4a61e1327c58d81a26414870f9692ceaae215f7",
+    "assets/scenario-study-0.17/eth-geometric-rejection/expected.json": "4c7001e9aecfbb61006b36522f5de4bab196feb45540050ccd48a0db1e9b1899",
+    "assets/scenario-study-0.17/eth-geometric-rejection/future-updates.json": "050a558704ba6f74b102710725a36050944902eaf83ae42631a17b24a8a440c1",
+    "assets/scenario-study-0.17/eth-geometric-rejection/horizon-input.json": "9a2cec7e5371c16c23fed1b7c00348ea61aa1d24ebcc9559a587ebd150e31ce6",
+    "assets/scenario-study-0.17/eth-geometric-rejection/prefix-input.json": "9dafe72390afd7105f6c997b65b80b559bb23136cf027a53e70215638ca9d24c",
+    "assets/scenario-study-0.17/lifecycle-adjudication.json": "ea2021aa4099265a689935b628a41b4d3fbce290a2ed3df058315ea686c0797e",
+    "assets/scenario-study-0.17/manifest.json": "696832f0e8836cb294bb02b1e4d958fe3704444a2c9e8a688496fbc7c7034d11",
+    "assets/structure-example-input.json": "216a3b563ed8cf154d815c151e8990b5b18ff725aea2bec77c85c43fdc8a6eca",
+    "assets/target-example-input.json": "bfa2b34bdc71cb5b690a9ef316bf611f663827ce7ae0f91a6b248ac88db1e357",
+    "references/analysis-watch-contract.v1.json": "01ce02b0ccbe03e3cd9b120c26d150408817d8b77ce3514d780d5b1f5db5314a",
+    "references/analysis-watch.md": "648da6147fb9fd91e73fc741e1d64427774f14352f98c9fa08c95d6278e56393",
+    "references/chart-workflow.md": "d73e565328ab589c8e7f2d410aed9bea2beb1d4b45fb018a086596160297a6ac",
+    "references/contract-cases.json": "4d2587f56fec8621d2cc2c3483e791dd40241d4c9cff6f27d269bdfbeb8229f6",
+    "references/contract-evidence.json": "0411bcf45dbb843f5fe6f387df2db288d353622f1b0f15fddcd47d239ac54cef",
+    "references/DATA-LICENSE.md": "ed752437df75d1547a408d206b95bbac64045e95d892b6c06fc4e35c1b69c40f",
+    "references/DATA-PROVENANCE.json": "4d3bfc781d65fbf85307fb0ace807bdf42375103bf415939a639926a72da0b97",
+    "references/exception-review-contract.v1.json": "bde16aded5f388b09c6d736a076aa07243fb77eba2d1afdc0c7fca05d4c0e3af",
+    "references/exception-review-evidence.json": "368a3cca330fa46affbf97afcf71d0412ec2ebf48d2d247a9cf367fc5b8e7954",
+    "references/exception-review.md": "707c105016d0b1e5ff7d25e55fe47168ba0dc3e14667494cf9ab34a5b06d283b",
+    "references/exception-shadow-contract.v1.json": "d5107605f771ef9ee99660a3127eebb5b860a6fb1731af26744599beb6a2f6d7",
+    "references/exception-shadow-evidence.json": "c41da0bec59fa5f1425d13220f6c7bff165b7c6563d565ffba5e4e8a4f3f0832",
+    "references/forward-observation-evidence.json": "177c9de1c9c8d91b038ba15c4b27f8139ed9ea1a405464f3a96edb3045d7b971",
+    "references/forward-observation-template.json": "6a86c640a940937b6ae9310098c925bc6057e5d1d2066c3c78abd9e6ccc2b957",
+    "references/foundation-evidence.json": "948a901a7364113368bcbba5e314c698a7354db836a5c8f4c11c46cf632ff54a",
+    "references/indicator-conformance-contract.v1.json": "07d20eb6dd62f26f36278bb4831b65fb64679dc3ccf4302765ba1c00f6eefa07",
+    "references/indicator-conformance-evidence.json": "192de7884d44eb4a4ff03211af59d8d51b93097b56cfabbac63be710e143b58e",
+    "references/levels-targets-contract.v1.json": "d0edfe31fa76f30ff5689f08c57402cf8cb24a0c8db9c126d33b1d190f699e48",
+    "references/levels-targets-evidence.json": "43f1ece77a9d7c6a88a639635dee1a3dda4b2c78d86f654791b7367ad8e82903",
+    "references/levels-targets.md": "2c6f1aeebb1c0eaf49352c452b8689faa7b657d70d52d373b12508554f305266",
+    "references/market-research-evidence.json": "c9bff38224f12cc98727371b33583e402a9b2a1377c489c0631c36403d24ffbf",
+    "references/market-research-protocol.json": "b9584ff5e86c2eb69162232aeeec668d6c6925d81764884395941521a2116987",
+    "references/market-research.md": "c9a7d832d574a85455a1ad119c27446a750513a2e8324cfd839755da0a608e07",
+    "references/media-review-contract.v1.json": "45ffb881379d4f2781d2e0d570e12d1111514d7515aa412f56ef58e8f90408ff",
+    "references/media-review-evidence.json": "c9b16b1b8ab1b30a295dd679e7c27315f740b7ec0c831c589db64c5807b7433a",
+    "references/media-review.md": "a49b37c0ecebdaaa7bb21882519fc77edd04a93d9570d0777406068d969e37e6",
+    "references/native-indicators-contract.v1.json": "44b0117d71385d5c9ff9a11b6ab5517b244c29c95eda315e32209ccbb6378908",
+    "references/native-indicators-evidence.json": "b7f5359f704e86b48d9453061cf033599c2a1c17dd0f98679de8892eaffdc6b2",
+    "references/native-indicators.md": "3f4e3efd6f81f2379f23caa7b1d8a25cd6daf16b664b1dc6c4bbec71903a3f47",
+    "references/native-runtime-validation.json": "52502cfe603d4dd5bb31d641df93d33bfe76b8048327072cb49debf10e8fd2cf",
+    "references/numeric-input.md": "e6616360820269fba8ba0bc746128dd9f3b46af3fc5c3c1b2570eaa0feed46cd",
+    "references/pinbar-confirmation-contract.v1.json": "f683ef5e569b122e122de6cc2244cef97cbedcd83b8391682214b75f9111d311",
+    "references/pinbar-confirmation-evidence.json": "512d8fdda74377a3f06f89d64a7e3f43ac35c6d92a46dfbe87fa8829619416a7",
+    "references/pinbar-confirmation.md": "771b3ca23b4e6623ae28a62374fbae039a577ec22172eca29ab3df118dfb92aa",
+    "references/pivot-review-contract.v1.json": "95b8d4095db2e07fa2f9f02d915f070f79985b3f965d5f9cf108f7439888e270",
+    "references/pivot-review-evidence.json": "0beb215c63e579e63e9eb9518cb33e2f1f17db487e4931e4a29deadd3d0398fd",
+    "references/pivot-review.md": "7eca3b1da08bab754e5bd3d8f3c1a1774a6817e5053f6736ed1fd519865cfa83",
+    "references/response-guide.md": "f7bdb4eba580e6fbc90ef469e9366b17d8d400f861f86659ce0091799ff4196b",
+    "references/rule-contract.v1.json": "6c358bbe53331b4a4bfbbcc47bb60d7148bc1eba124eccd226e5f5d23c6f5efd",
+    "references/rule-stabilization.md": "e27dde5054d9b882b6014d98d26e7c24c53419f956c555add206a1da418461de",
+    "references/rule-uncertainty.v1.json": "b48d026267648873cca15d99ae7131c68d98e4257ed9410d0dc90206546ff4a9",
+    "references/semantic-contract.v1.json": "3584de18c04a85f6aa96794c9877ca7eadeab3c174c2d925d5ae38a0e2ee75ff",
+    "references/semantic-evidence.json": "4df1dec8c410389a6640e589e1ae74cf0948aa1c06e164c3aa75a2919423d38d",
+    "references/semantic-review.md": "85227bcf2e9c597b3c44a8eacb6f85b07bea9301216102d4d2e3e96fe6f57db2",
+    "references/source-resolution-evidence.json": "c11e7b948aeae56a2c4909e719dd98cc19705b0fa4f736b12493fbe88ff043f2",
+    "references/source-resolution.md": "d82a1b3a7be901eb1ec92330a92196e2708bb96356ef3a62f1064ab3c9cc91e5",
+    "references/structure-mtf-contract.v1.json": "a0316d93c5464fd6ca1301e5d00cdecd3051fe2ac8355b64a79ff6f124e3fe80",
+    "references/structure-mtf-evidence.json": "7f0c81383547f89c86ebd2252182821ef4cc3530a1d01116b560855c7ac384ab",
+    "references/structure-mtf.md": "8e76701e653e459fb025df00c46cb96c2c5ab937f6ee86cb38f2064fc90cf476",
+    "references/target-hierarchy-contract.v1.json": "34ff8f8f3a43b11f4a609d0f523dcb8052d3a2300451aeb2f60fce68def9dec4",
+    "references/target-hierarchy-evidence.json": "4232d53e6bc9fb420021702d2ccff86c6468a91d45fa54d0e9a361878752aa50",
+    "references/target-hierarchy.md": "3a21bd4849c66a18aa247502af046371926e78ae51675eb4e7ff08eb938f21eb",
+    "references/terminology.md": "65020c5863e018f6ba9f8878dd680ab3b88f458f2c3ed96f4c8c6885e38e2840",
+    "references/validation.md": "7087a78f3c64c711643f093d0baee0fc7f4c5183089a1a66ab5b3c474b93782a",
+    "scripts/analysis_watch.py": "b508b0125485678bcffea019b980350d98ce37dab4018191630e29a9da0a11d2",
+    "scripts/analyze.py": "779eec03ae4492c3d362bc05eb89204438440cbd159d672637325bd92f834bfb",
+    "scripts/compare_feeds.py": "eb6f2db4f63cca557e048149287a30c758fb74b998ff3e6d46a63354a00447d4",
+    "scripts/conformance.py": "e44436a19700f5fadd5cc15a55f9fba1b829476cf7e2018f727900d12d87fa16",
+    "scripts/decision.py": "d4548fea601488d4fe374c8920121883d153f6c718dc5118fed35f8d0ec2da0f",
+    "scripts/market_profiles.py": "ab396da31fc22f199c28c796ddf9c34602f90903819fe61d1dafc98a9f4bed65",
+    "scripts/native_harness.py": "8af990798b81873f8797cf4f95bd0a7f7ce8e3175ef8f2111ed3412f23d2922b",
+    "scripts/observation_journal.py": "5570c623756d1bb102d5bd99a05d6b0cf5b466845a9aa1ea9717e7ebf493c553",
+    "scripts/pivots.py": "ec27dd38d2870aa5edd547886e2b401b935d806766185ed905532c9a9923fcea",
+    "scripts/references.py": "c8dc64011f75c90b054919c10b9f54c2597cf095ec707ed620070bf2bce24ddd",
+    "scripts/research.py": "7bff8fa20cd7aa1440cbf56a757e88fcc0376c084c8cce8b47a11e6f07cc68ba",
+    "scripts/scenario_journal.py": "1e0b9ea3d397df9e5fa751587d84b2391e67f973a445e497e1d1c4b296f31837",
+    "scripts/structure.py": "af3082885b01d4284059944f3a7276269c040d70e13d92c15f6ebd2ec75dc808",
+    "SKILL.md": "42fa6fbdaa3ad1d09a4e51532ac7af5eb3ff38f410282d38186aa726d0df4477"
+  }
 }

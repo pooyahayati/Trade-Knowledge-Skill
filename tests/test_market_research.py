@@ -169,14 +169,14 @@ class MarketProfiles(unittest.TestCase):
     def test_profiled_bridge_rejects_unknown_fields_and_mismatch(self):
         x=fixture();x['unexpected_instruction']='buy now';self.assertEqual(R.analyze_with_instrument(x)['status'],'invalid_input')
         x=fixture();x['instrument']['feed_id']='wrong';self.assertEqual(R.analyze_with_instrument(x)['status'],'invalid_input')
-    def test_cli_persian_profile_under_ascii_stdout(self):
-        x=fixture();x['instrument']['venue']='صرافی پژوهشی'
+    def test_cli_unicode_profile_under_ascii_stdout(self):
+        x=fixture();x['instrument']['venue']='Research Exchange — São Paulo'
         with tempfile.TemporaryDirectory(dir=ROOT/'tests/market_adaptation') as tmp:
             self.assertTrue(Path(tmp).resolve().is_relative_to(ROOT.resolve()))
             p=Path(tmp)/'input.json';p.write_text(json.dumps(x,ensure_ascii=False),encoding='utf-8')
             proc=subprocess.run([sys.executable,'-B',str(ROOT/'skills/trade-chart-scenarios/scripts/research.py'),str(p),'--mode','analysis'],
                 env={**os.environ,'PYTHONIOENCODING':'ascii'},capture_output=True,timeout=10)
             self.assertEqual(proc.returncode,0,proc.stderr)
-            self.assertEqual(json.loads(proc.stdout.decode('utf-8'))['instrument']['venue'],'صرافی پژوهشی')
+            self.assertEqual(json.loads(proc.stdout.decode('utf-8'))['instrument']['venue'],'Research Exchange — São Paulo')
 
 if __name__=='__main__':unittest.main()
